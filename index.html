@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-06 國中歷史錯題分析與互動複習</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f6f7f9;
+      color: #1e293b;
+    }
+    .tab-btn.active {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(30, 58, 95, 0.22);
+    }
+    .flashcard-scene {
+      perspective: 1000px;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+    .toast-enter {
+      animation: toastSlide 0.25s ease-out forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#1e3a5f] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="book-open-check" class="w-5 h-5"></i>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight truncate">國中歷史錯題複習站</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">2026-12-06 · 共收錄 34 道實戰錯題 · 預設遮蔽答案自測</p>
+        </div>
+      </div>
+
+      <!-- Desktop Tabs -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl" aria-label="主導覽">
+        <button data-tab="dashboard" class="tab-btn active px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>弱點分析
+        </button>
+        <button data-tab="mistakes" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <i data-lucide="list-checks" class="w-4 h-4"></i>錯題本
+        </button>
+        <button data-tab="quiz" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <i data-lucide="pen-tool" class="w-4 h-4"></i>重考特訓
+        </button>
+        <button data-tab="notes" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4"></i>速記卡與對照表
+        </button>
+      </nav>
+
+      <!-- Mastery Pill -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+          <span>已精熟 <span id="headerMasteredCount">0</span>/34</span>
+        </div>
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="開啟選單">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-2.5 grid grid-cols-2 gap-2">
+      <button data-tab="dashboard" class="tab-btn active px-3 py-2 rounded-lg text-sm font-medium text-slate-700 bg-slate-50 flex items-center justify-center gap-1.5">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>弱點分析
+      </button>
+      <button data-tab="mistakes" class="tab-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-700 bg-slate-50 flex items-center justify-center gap-1.5">
+        <i data-lucide="list-checks" class="w-4 h-4"></i>錯題本
+      </button>
+      <button data-tab="quiz" class="tab-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-700 bg-slate-50 flex items-center justify-center gap-1.5">
+        <i data-lucide="pen-tool" class="w-4 h-4"></i>重考特訓
+      </button>
+      <button data-tab="notes" class="tab-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-700 bg-slate-50 flex items-center justify-center gap-1.5">
+        <i data-lucide="layers" class="w-4 h-4"></i>速記卡與對照表
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs sm:text-sm font-medium">
+            <span>總計歷史錯題</span>
+            <i data-lucide="file-warning" class="w-4 h-4 text-slate-400"></i>
+          </div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">34 <span class="text-sm font-normal text-slate-500">題</span></div>
+          <p class="mt-1 text-xs text-slate-500">涵蓋 9 個核心單元</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-200 shadow-sm">
+          <div class="flex items-center justify-between text-rose-600 text-xs sm:text-sm font-medium">
+            <span>頭號高危章節</span>
+            <i data-lucide="flame" class="w-4 h-4 text-rose-500"></i>
+          </div>
+          <div class="mt-2 text-lg sm:text-xl font-extrabold text-rose-700 leading-snug">單元3 日治時期</div>
+          <p class="mt-1 text-xs text-rose-600 font-medium">11 題（佔全體 32.4%）</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200 shadow-sm">
+          <div class="flex items-center justify-between text-amber-700 text-xs sm:text-sm font-medium">
+            <span>最常見錯因</span>
+            <i data-lucide="clock-alert" class="w-4 h-4 text-amber-500"></i>
+          </div>
+          <div id="kpiTopReasonTitle" class="mt-2 text-lg sm:text-xl font-extrabold text-amber-800 leading-snug">-</div>
+          <p id="kpiTopReasonSub" class="mt-1 text-xs text-amber-700">-</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-200 shadow-sm">
+          <div class="flex items-center justify-between text-emerald-700 text-xs sm:text-sm font-medium">
+            <span>目前複習精熟度</span>
+            <i data-lucide="trophy" class="w-4 h-4 text-emerald-500"></i>
+          </div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-emerald-700"><span id="kpiMasteredPct">0</span>%</div>
+          <div class="mt-2 w-full bg-emerald-100 rounded-full h-2 overflow-hidden">
+            <div id="kpiMasteredBar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">各單元錯題分布（點擊長條可直接篩選）</h2>
+              <p class="text-xs text-slate-500">紅燈 ≥5 題需優先搶救 · 黃燈 3–4 題加強鞏固 · 藍燈 1–2 題考前瀏覽</p>
+            </div>
+          </div>
+          <div class="relative h-72">
+            <canvas id="unitChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="mb-3">
+            <h2 class="text-base font-bold text-slate-900">四大失分原因診斷</h2>
+            <p class="text-xs text-slate-500">找出重複踩雷的思維盲點，比盲目刷題更有效</p>
+          </div>
+          <div class="relative h-72">
+            <canvas id="reasonChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Priority Study Strategy -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">個人化搶分優先順序</h2>
+            <p class="text-xs sm:text-sm text-slate-500">前三名重災章節合計佔了 <strong class="text-rose-600">64.7%（22/34題）</strong>，優先攻克即可大幅拉分</p>
+          </div>
+          <button id="startPriorityQuizBtn" class="px-4 py-2 rounded-xl bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-sm font-semibold transition flex items-center justify-center gap-1.5 shrink-0">
+            <i data-lucide="zap" class="w-4 h-4"></i>立即特訓前三名章節
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">第一優先 · 11 題</span>
+                <span class="text-xs font-semibold text-rose-700">佔 32.4%</span>
+              </div>
+              <h3 class="font-bold text-slate-900 mb-1.5">單元 3：日治時期的臺灣</h3>
+              <ul class="text-xs text-slate-700 space-y-1.5 leading-relaxed list-disc pl-4">
+                <li><strong>三階段政策排序</strong>：武裝抗日（1895–1915）→ 政治社會運動（1920s）→ 皇民化（1937–1945）。</li>
+                <li><strong>關鍵年份必背</strong>：1900 新式製糖、1905 戶口普查、1915 西來庵、1921 文化協會、1930 霧社、1935 地方選舉、1941 國民學校。</li>
+                <li><strong>經濟與建設</strong>：樟腦專賣、嘉南大圳（配合工業日本農業臺灣）。</li>
+              </ul>
+            </div>
+            <button data-jump-unit="單元3 日治時期的臺灣" class="mt-3 w-full py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-semibold transition">
+              查看本單元 11 道錯題 →
+            </button>
+          </div>
+
+          <div class="rounded-xl border border-orange-200 bg-orange-50/50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-600 text-white">第二優先 · 6 題</span>
+                <span class="text-xs font-semibold text-orange-700">佔 17.6%</span>
+              </div>
+              <h3 class="font-bold text-slate-900 mb-1.5">單元 6：宋元與明清時期</h3>
+              <ul class="text-xs text-slate-700 space-y-1.5 leading-relaxed list-disc pl-4">
+                <li><strong>宋遼 vs 宋金</strong>：遼（契丹、澶淵之盟、兄弟）vs 金（女真、靖康之禍、南宋稱臣、淮水秦嶺）。</li>
+                <li><strong>元朝識別碼</strong>：四等種族（南人）、幅員最廣（含蒙古西藏）、13世紀大都。</li>
+                <li><strong>明清易混</strong>：明朝修長城防<strong>蒙古</strong>（非匈奴）；16世紀美洲白銀<strong>流入</strong>中國取代紙幣。</li>
+              </ul>
+            </div>
+            <button data-jump-unit="單元6 宋元與明清時期" class="mt-3 w-full py-1.5 rounded-lg bg-white border border-orange-200 text-orange-700 hover:bg-orange-100 text-xs font-semibold transition">
+              查看本單元 6 道錯題 →
+            </button>
+          </div>
+
+          <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-600 text-white">第三優先 · 5 題</span>
+                <span class="text-xs font-semibold text-amber-800">佔 14.7%</span>
+              </div>
+              <h3 class="font-bold text-slate-900 mb-1.5">單元 4：戰後臺灣</h3>
+              <ul class="text-xs text-slate-700 space-y-1.5 leading-relaxed list-disc pl-4">
+                <li><strong>接收初期（1945–1947）</strong>：臺灣省行政長官公署（陳儀）遣返日人、實行專賣。</li>
+                <li><strong>二二八事件（1947）</strong>：中央派兵來臺鎮壓 → 傷害族群關係、阻礙民主政治。</li>
+                <li><strong>黨外與民主化</strong>：1960 自由中國案（雷震）vs 1979 美麗島事件（美臺斷交停辦選舉）。</li>
+              </ul>
+            </div>
+            <button data-jump-unit="單元4 戰後臺灣" class="mt-3 w-full py-1.5 rounded-lg bg-white border border-amber-200 text-amber-800 hover:bg-amber-100 text-xs font-semibold transition">
+              查看本單元 5 道錯題 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MISTAKE BANK ==================== -->
+    <section id="view-mistakes" class="hidden space-y-5">
+      <!-- Filter Bar -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="filterUnit" class="block text-xs font-semibold text-slate-500 mb-1">篩選單元</label>
+            <select id="filterUnit" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
+              <option value="ALL">全部單元（34 題）</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterReason" class="block text-xs font-semibold text-slate-500 mb-1">錯因類型</label>
+            <select id="filterReason" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
+              <option value="ALL">全部錯因</option>
+              <option value="時間軸與階段混淆">時間軸與階段混淆</option>
+              <option value="關鍵詞反射誤判">關鍵詞反射誤判</option>
+              <option value="相似事件與名詞混淆">相似事件與名詞混淆</option>
+              <option value="圖表與史料判讀">圖表與史料判讀</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterStatus" class="block text-xs font-semibold text-slate-500 mb-1">精熟狀態</label>
+            <select id="filterStatus" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
+              <option value="ALL">全部狀態</option>
+              <option value="UNMASTERED">尚未精熟</option>
+              <option value="MASTERED">已精熟</option>
+            </select>
+          </div>
+          <div>
+            <label for="searchInput" class="block text-xs font-semibold text-slate-500 mb-1">關鍵字搜尋</label>
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input id="searchInput" type="text" placeholder="搜尋題目、年份、人名..." class="w-full rounded-xl border border-slate-300 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <p class="text-xs text-slate-600">顯示 <strong id="visibleCount" class="text-slate-900">34</strong> 道錯題</p>
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+              <input id="hideAnswersToggle" type="checkbox" checked class="rounded border-slate-300 text-[#1e3a5f] focus:ring-[#1e3a5f] w-4 h-4" />
+              <span>遮蔽正解與解析（自測模式）</span>
+            </label>
+            <button id="resetFiltersBtn" class="text-xs font-semibold text-[#1e3a5f] hover:underline">重設篩選</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mistake Cards Container -->
+      <div id="mistakesContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: RETEST QUIZ ==================== -->
+    <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-5">
+      <!-- Quiz Setup -->
+      <div id="quizSetupPanel" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">錯題重考特訓</h2>
+          <p class="text-sm text-slate-500 mt-1">針對曾答錯的題目重新作答，答對可一鍵標記「已精熟」，徹底消滅盲點。</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="quizScope" class="block text-xs font-semibold text-slate-600 mb-1.5">選擇測驗範圍</label>
+            <select id="quizScope" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
+              <option value="UNMASTERED">僅考尚未精熟的錯題</option>
+              <option value="PRIORITY">前三名重災章節（單元3 + 4 + 6，共22題）</option>
+              <option value="ALL">全部 34 道錯題</option>
+            </select>
+          </div>
+          <div>
+            <label for="quizCount" class="block text-xs font-semibold text-slate-600 mb-1.5">題數設定</label>
+            <select id="quizCount" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1e3a5f]">
+              <option value="5">5 題（快速暖身）</option>
+              <option value="10" selected>10 題（標準特訓）</option>
+              <option value="99">全部題目（完整挑戰）</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="startQuizBtn" class="w-full py-3 rounded-xl bg-[#1e3a5f] hover:bg-[#162d4a] text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+          <i data-lucide="play" class="w-4 h-4"></i>開始重考測驗
+        </button>
+      </div>
+
+      <!-- Active Quiz Panel -->
+      <div id="quizActivePanel" class="hidden bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex items-center justify-between gap-3">
+          <span id="quizProgressText" class="text-xs font-bold text-[#1e3a5f] bg-blue-50 px-3 py-1 rounded-full">第 1 / 10 題</span>
+          <span id="quizScoreLive" class="text-xs font-semibold text-slate-500">目前答對：0 題</span>
+          <button id="quitQuizBtn" class="text-xs text-slate-500 hover:text-slate-800 underline">結束測驗</button>
+        </div>
+
+        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="bg-[#1e3a5f] h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="quizUnitBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700"></span>
+            <span id="quizSourceBadge" class="text-xs text-slate-500"></span>
+          </div>
+          <h3 id="quizQuestionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></h3>
+        </div>
+
+        <div id="quizOptionsBox" class="space-y-2.5"></div>
+
+        <!-- Feedback Box -->
+        <div id="quizFeedbackBox" class="hidden rounded-xl p-4 border text-sm space-y-2">
+          <div id="quizFeedbackTitle" class="font-bold flex items-center gap-1.5"></div>
+          <p id="quizFeedbackExplain" class="text-slate-700 leading-relaxed"></p>
+          <p id="quizFeedbackHook" class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2"></p>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button id="quizMarkMasteredBtn" class="hidden px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>標記為已精熟
+          </button>
+          <button id="quizNextBtn" class="hidden ml-auto px-5 py-2.5 rounded-xl bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-sm font-semibold transition flex items-center gap-1.5">
+            下一題 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Result Panel -->
+      <div id="quizResultPanel" class="hidden bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-5">
+        <div class="w-16 h-16 rounded-2xl bg-blue-50 text-[#1e3a5f] flex items-center justify-center mx-auto">
+          <i data-lucide="award" class="w-9 h-9"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">測驗完成！</h2>
+          <p id="quizResultSummary" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <div class="text-4xl font-black text-[#1e3a5f]" id="quizFinalPct">0%</div>
+        <div id="quizWrongReviewList" class="text-left space-y-2 max-h-60 overflow-y-auto"></div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button id="retryWrongOnlyBtn" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">
+            只重考剛才答錯的題目
+          </button>
+          <button id="backToQuizSetupBtn" class="px-5 py-2.5 rounded-xl bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-sm font-semibold transition">
+            重新選擇範圍
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FLASHCARDS & CHEAT SHEETS ==================== -->
+    <section id="view-notes" class="hidden space-y-6">
+      <!-- Interactive Flashcards -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">易混淆觀念翻轉速記卡</h2>
+            <p class="text-xs text-slate-500">針對你的 34 道錯題精選 12 組最高頻陷阱，點擊卡片即可翻面看速記口訣</p>
+          </div>
+          <span id="flashcardCounter" class="text-xs font-bold text-[#1e3a5f] bg-blue-50 px-3 py-1 rounded-full self-start sm:self-auto">1 / 12</span>
+        </div>
+
+        <div class="flashcard-scene max-w-2xl mx-auto">
+          <div id="flashcardInner" class="flashcard-inner cursor-pointer">
+            <!-- Front -->
+            <div class="flashcard-face rounded-2xl bg-gradient-to-br from-[#1e3a5f] to-[#2c5282] text-white p-6 sm:p-8 flex flex-col justify-between shadow-md">
+              <div class="flex items-center justify-between">
+                <span id="fcCategory" class="text-xs font-semibold bg-white/20 px-2.5 py-1 rounded-full"></span>
+                <span class="text-xs text-blue-100 flex items-center gap-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>點擊翻面</span>
+              </div>
+              <div class="my-auto py-4 text-center">
+                <h3 id="fcFrontTitle" class="text-xl sm:text-2xl font-extrabold leading-snug"></h3>
+                <p id="fcFrontHint" class="text-sm text-blue-100 mt-3"></p>
+              </div>
+              <div class="text-center text-xs text-blue-200">先在心中想好答案，再點擊卡片核對</div>
+            </div>
+            <!-- Back -->
+            <div class="flashcard-face flashcard-back rounded-2xl bg-amber-50 border-2 border-amber-300 text-slate-900 p-6 sm:p-8 flex flex-col justify-between shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-full">精準辨析與口訣</span>
+                <span class="text-xs text-slate-500 flex items-center gap-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>點擊翻回</span>
+              </div>
+              <div id="fcBackContent" class="my-auto py-3 text-sm sm:text-base leading-relaxed space-y-2"></div>
+              <div id="fcBackHook" class="text-xs font-bold text-[#1e3a5f] bg-white border border-amber-200 rounded-lg px-3 py-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 pt-1">
+          <button id="fcPrevBtn" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 flex items-center gap-1 transition">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>上一張
+          </button>
+          <button id="fcFlipBtn" class="px-5 py-2 rounded-xl bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-sm font-semibold transition">
+            翻轉卡片
+          </button>
+          <button id="fcNextBtn" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 flex items-center gap-1 transition">
+            下一張<i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- High-Yield Comparison Tables -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Table 1: 日治三階段 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>日治時期三階段統治政策總表（最常考排序！）
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-2.5 border border-slate-200 font-bold">時期與年份</th>
+                  <th class="p-2.5 border border-slate-200 font-bold">核心政策</th>
+                  <th class="p-2.5 border border-slate-200 font-bold">關鍵事件與考點</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-2.5 border border-slate-200 font-semibold text-slate-900 whitespace-nowrap">1. 無方針主義<br><span class="text-slate-500 font-normal">1895–1919</span></td>
+                  <td class="p-2.5 border border-slate-200">武官總督、鎮壓抗日、基礎建設</td>
+                  <td class="p-2.5 border border-slate-200">1895 臺灣民主國、1900 新式製糖、1905 戶口普查、1915 西來庵事件、樟腦專賣</td>
+                </tr>
+                <tr class="bg-slate-50/60">
+                  <td class="p-2.5 border border-slate-200 font-semibold text-slate-900 whitespace-nowrap">2. 內地延長主義<br><span class="text-slate-500 font-normal">1919–1937</span></td>
+                  <td class="p-2.5 border border-slate-200">文官總督、同化政策、嘉南大圳</td>
+                  <td class="p-2.5 border border-slate-200">1921 臺灣文化協會（夏季學校、蔣渭水）、1930 霧社事件、1935 首次地方議員選舉</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border border-slate-200 font-semibold text-slate-900 whitespace-nowrap">3. 皇民化運動<br><span class="text-slate-500 font-normal">1937–1945</span></td>
+                  <td class="p-2.5 border border-slate-200">武官總督、戰時動員、說日語改姓氏</td>
+                  <td class="p-2.5 border border-slate-200">1941 改稱「國民學校」、1943 六年義務教育、徵召高砂義勇隊赴南洋作戰</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table 2: 戰後臺灣重大政治事件 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>戰後臺灣重大政治事件辨析表
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-2.5 border border-slate-200 font-bold">年份與事件</th>
+                  <th class="p-2.5 border border-slate-200 font-bold">關鍵線索</th>
+                  <th class="p-2.5 border border-slate-200 font-bold">歷史影響</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-2.5 border border-slate-200 font-semibold whitespace-nowrap">1945 接收初期</td>
+                  <td class="p-2.5 border border-slate-200">臺灣省行政長官公署（陳儀）、遣返日人、菸酒專賣</td>
+                  <td class="p-2.5 border border-slate-200">統治失當與物價飛漲，埋下衝突導火線</td>
+                </tr>
+                <tr class="bg-slate-50/60">
+                  <td class="p-2.5 border border-slate-200 font-semibold whitespace-nowrap">1947 二二八事件</td>
+                  <td class="p-2.5 border border-slate-200">查緝私菸引發衝突、陳儀請中央派兵來臺鎮壓</td>
+                  <td class="p-2.5 border border-slate-200">改設臺灣省政府；傷害族群關係、阻礙民主政治</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 border border-slate-200 font-semibold whitespace-nowrap">1949 戒嚴令</td>
+                  <td class="p-2.5 border border-slate-200">因應國共內戰防共產滲透；1960 雷震《自由中國》案</td>
+                  <td class="p-2.5 border border-slate-200">黨禁報禁、白色恐怖（綠島流麻溝十五號）</td>
+                </tr>
+                <tr class="bg-slate-50/60">
+                  <td class="p-2.5 border border-slate-200 font-semibold whitespace-nowrap">1979 美麗島事件</td>
+                  <td class="p-2.5 border border-slate-200">美臺斷交停辦增額選舉、高雄黨外雜誌社集會衝突</td>
+                  <td class="p-2.5 border border-slate-200">公開軍法大審引發關注，加速民主化與 1987 解嚴</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    // ==================== DATA: 34 VERIFIED MISTAKES ====================
+    const MISTAKES = [
+      // 單元 1 (2)
+      {
+        id: 1,
+        unit: "單元1 史前～大航海時代的臺灣",
+        shortUnit: "單元1 史前與大航海",
+        source: "考卷 歷史1-6 · 第18題",
+        reason: "相似事件與名詞混淆",
+        question: "博物館宣傳海報寫著「1661 Koxinga 來襲，他盤旋東南謀圖復國……」。下列何者最可能是「Koxinga（鄭成功）來襲」所帶來的影響之一？",
+        options: { A: "漢人社會在臺紮根", B: "促進臺灣的現代化", C: "全球經濟網絡成形", D: "開始招募漢人來臺" },
+        userAnswer: "D",
+        correctAnswer: "A",
+        explanation: "1661 年鄭成功攻臺建立臺灣第一個漢人政權，推動軍屯開墾並設立孔廟與學校推廣儒家文教，使漢人社會在臺紮根。(D) 荷蘭時期就已開始招募漢人來臺拓墾。",
+        hook: "口訣：荷蘭「開始」招漢人，鄭氏讓漢人社會「紮根」。"
+      },
+      {
+        id: 2,
+        unit: "單元1 史前～大航海時代的臺灣",
+        shortUnit: "單元1 史前與大航海",
+        source: "考卷 社會1-8 · 第29題",
+        reason: "相似事件與名詞混淆",
+        question: "學習單說明「臺灣首個外來統治政權（荷蘭）」：招募漢人來臺拓墾，但統治者對漢人控制過於嚴格，因而引發反抗。其中的「具體例證」最適合填入下列何者？",
+        options: { A: "郭懷一事件", B: "朱一貴事件", C: "林爽文事件", D: "戴潮春事件" },
+        userAnswer: "B",
+        correctAnswer: "A",
+        explanation: "1652 年的「郭懷一事件」是荷蘭統治時期漢人因不滿重稅與壓迫而爆發的抗荷事件。(B)(C)(D) 皆為清帝國時期的臺灣三大民變。",
+        hook: "口訣：荷蘭抗暴「郭懷一」；清代三大民變「朱、林、戴」。"
+      },
+
+      // 單元 2 (2)
+      {
+        id: 3,
+        unit: "單元2 清帝國統治下的臺灣",
+        shortUnit: "單元2 清帝國臺灣",
+        source: "講義 p.40 挑戰試題 · 第12題",
+        reason: "相似事件與名詞混淆",
+        question: "時間軸呈現清代 1700–1800 年間的歷史名詞：「陳賴章墾號 → 藍廷珍申辦墾照 → 創建金廣福公館」。此時間軸的主題最可能是下列何者？",
+        options: { A: "漢人合資以開墾土地", B: "開山撫番後加強管理", C: "開港通商後洋行林立", D: "鄭氏政權的軍屯政策" },
+        userAnswer: "未標記（答錯）",
+        correctAnswer: "A",
+        explanation: "清領前期開墾需要龐大資金與人力，漢人常採合股合資方式向官府申請墾照，如臺北的陳賴章墾號、新竹由閩粵合資的金廣福公館。",
+        hook: "口訣：看到「墾號、墾照、金廣福」＝清代漢人合資開墾。"
+      },
+      {
+        id: 4,
+        unit: "單元2 清帝國統治下的臺灣",
+        shortUnit: "單元2 清帝國臺灣",
+        source: "講義 p.44 跨科整合 · 第34題",
+        reason: "圖表與史料判讀",
+        question: "19 世紀後期英商陶德引進茶種並推動「福爾摩沙烏龍茶」外銷，這波臺灣茶的外銷熱潮更進一步推動大稻埕的發展。此情況最可能對當時臺灣社會造成哪一影響？",
+        options: { A: "分類械鬥的紛起", B: "政治重心的北移", C: "郊商組織的興盛", D: "劃界封山的實施" },
+        userAnswer: "未標記（答錯）",
+        correctAnswer: "B",
+        explanation: "開港通商後，北部的茶葉與樟腦外銷激增，帶動淡水、大稻埕與基隆繁榮，使臺灣經濟與政治重心逐漸由南轉北（增設臺北府、省會移往臺北）。",
+        hook: "因果鏈：開港通商 → 北部茶與樟腦熱賣 → 經濟與政治重心北移。"
+      },
+
+      // 單元 3 (11)
+      {
+        id: 5,
+        unit: "單元3 日治時期的臺灣",
+        shortUnit: "單元3 日治時期",
+        source: "講義 p.49 會考隨堂做 · 第3題（114會考）",
+        reason: "關鍵詞反射誤判",
+        question: "北大武山的大武祠與紀念碑文記載：「政府召募高砂族青年組成義勇隊，他們在南洋戰場上運輸糧食彈藥、功克要塞……」。這些歷史建築興建的時局背景，最可能出現下列何者？",
+        options: { A: "強化皇民化運動的推展", B: "宣傳日俄戰爭即將勝利", C: "實施開山撫番推動漢化", D: "發起原住民族正名運動" },
+        userAnswer: "未標記（答錯）",
+        correctAnswer: "A",
+        explanation: "1937 年中日戰爭與 1941 年太平洋戰爭爆發後，日本推行皇民化運動，徵召臺灣原住民組成「高砂義勇隊」赴南洋（東南亞）作戰。",
+        hook: "關鍵詞：高砂義勇隊＋南洋戰場 ＝ 1937–1945 皇民化運動。"
+      },
+      {
+        id: 6,
+        unit: "單元3 日治時期的臺灣",
+        shortUnit: "單元3 日治時期",
+        source: "講義 p.53 會考隨堂做 · 第8題（112會考）",
+        reason: "時間軸與階段混淆",
+        question: "三部長篇小說呈現臺灣史順序：甲「臺籍青年在南洋戰場被戰爭折磨」；乙「客家族群為保衛家園參與武裝抗日」；丙「臺人參加文化協會、組織農民運動」。時代前後順序為何？",
+        options: { A: "乙→甲→丙", B: "丙→乙→甲", C: "丙→甲→乙", D: "乙→丙→甲" },
+        userAnswer: "B",
+        correctAnswer: "D",
+        explanation: "日治時期抗日與統治演變順序為：初期武裝抗日（乙，1895–1915）→ 中期非武裝文化啟蒙與政治社會運動（丙，1920年代）→ 晚期皇民化從軍南洋（甲，1937–1945）。",
+        hook: "口訣：日治三部曲「先武裝（乙）→ 中社運（丙）→ 晚南洋（甲）」。"
+      },
+      {
+        id: 7,
+        unit: "單元3 日治時期的臺灣",
+        shortUnit: "單元3 日治時期",
+        source: "講義 p.55 素養新試界 · 第2題",
+        reason: "關鍵詞反射誤判",
+        question: "1911 年辛亥大洪水調查指出，洪患嚴重與晚清至日治初期先民入桃園大溪山區大規模「伐採樟腦」造成環境災難有關。此現象最可能也受到總督府何種政策的影響？",
+        options: { A: "配合南進政策", B: "鼓勵新式製糖", C: "實施專賣制度", D: "推行鴉片漸禁" },
+        userAnswer: "A",
+        correctAnswer: "C",
+        explanation: "日治初期總督府為充裕財政，將鴉片、食鹽、樟腦、菸草、酒等列為「專賣制度」，樟腦更是當時重要出口與專賣財源。",
+        hook: "口訣：總督府專賣五寶「鴉、鹽、樟、菸、酒」，見樟腦先想專賣！"
+      },
+      {
+        id: 8,
+        unit: "單元3 日治時期的臺灣",
+        shortUnit: "單元3 日治時期",
+        source: "講義 p.59 挑戰試題 · 第14題",
+        reason: "相似事件與名詞混淆",
+        question: "研習海報寫著「百年夏校 溫故知新：透過傳遞新知、啟迪民智，以文化力培育國力」，仿效百年前課程邀請學者授課。該活動最可能承續前人的何種精神？",
+        options: { A: "反抗同化，爭取部落自主", B: "普及智識，啟發民族思想", C: "效忠天皇，成為皇國子民", D: "擁護傳統，推廣儒家思想" },
+        userAnswer: "C",
+        correctAnswer: "B",
+        explanation: "1921 年林獻堂、蔣渭水等人成立「臺灣文化協會」，透過發行《臺灣民報》、舉辦讀報社、演講會與「夏季學校」來啟迪民智、喚起民族意識。",
+        hook: "關鍵詞：夏季學校、讀報社、啟迪民智 ＝ 臺灣文化協會。"
+      },
+      {
+        id: 9,
+        unit: "單元3 日治時期的臺灣",
+        shortUnit: "單元3 日治時期",
+        source: "講義 p.59 素養挑戰題 · 第16題",
+        reason: "圖表與史料判讀",
+        question: "臺灣蔗糖生產數量統計圖顯示，在「甲時期」藍線（新式製糖廠）產量由零急遽上升並超越紅線（舊式糖廍）。圖中的甲時期最可能是哪一年代？",
+        options: { A: "1850年代", B: "1880年代", C: "1900年代", D: "1950年代" },
+        userAnswer: "未標記（答錯）",
+        correctAnswer: "C",
+        explanation: "1900 年日資在高雄橋頭成立臺灣第一座現代化「臺灣製糖株式會社」，1900 年代起新式製糖廠產量迅速超越傳統舊式糖廍。",
+        hook: "關鍵年份：1900 年代 ＝ 日治初期推廣新式製糖廠起飛期。"
+      },
+      {
+        id: 10,
+        unit: "單元3 日治時期的臺灣",
+        shortUnit: "單元3 日治時期",
+        source: "考卷 歷史1-3 · 第4題",
+        reason: "圖表與史料判讀",
+        question: "附圖為某重要水圳灌溉水道分布圖，涵蓋西螺、虎尾、北港、嘉義、新營、麻豆、臺南一帶（嘉南平原）。關於該水圳敘述何者正確？",
+        options: { A: "該條水圳主要由荷蘭聯合東印度公司所修築的", B: "水圳修築是配合「工業日本，農業臺灣」政策", C: "該條水圳是由漢人張達京與原住民合作修築的", D: "水圳修築完工後，提高茶葉與樟腦等作物產量" },
+        userAnswer: "A",
+        correctAnswer: "B",
+        explanation: "圖中灌溉範圍為嘉南平原，即日本技師八田與一於 1920–1930 年修築的「嘉南大圳」，配合「工業日本，農業臺灣」政策，大幅提升稻米與甘蔗產量。(C) 為臺中貓霧捒圳。",
+        hook: "看圖辨地：雲嘉南平原大水圳 ＝ 日治「嘉南大圳」（稻米、甘蔗）。"
+      },
+      {
+        id: 11,
+        unit: "單元3 日治時期的臺灣",
+        shortUnit: "單元3 日治時期",
+        source: "考卷 歷史1-6 · 第15題",
+        reason: "時間軸與階段混淆",
+        question: "日治時期的臺灣知識分子在 1920 年代已頻繁使用「民主」一詞並展開反抗運動。若想了解日治時期民主化的歷程，下列哪一項資料最為合適？",
+        options: { A: "蔣渭水「獄中日記」", B: "《美麗島》雜誌", C: "雷震案史料彙編", D: "《熱蘭遮城日誌》" },
+        userAnswer: "未標記（答錯）",
+        correctAnswer: "A",
+        explanation: "蔣渭水是 1920 年代臺灣文化協會、臺灣民眾黨的核心領袖。(B)(C) 為戰後中華民國戒嚴時期史料；(D) 為 17 世紀荷蘭時期史料。",
+        hook: "時代對應：熱蘭遮城（荷）→ 蔣渭水（日治1920s）→ 雷震、美麗島（戰後）。"
+      },
+      {
+        id: 12,
+        unit: "單元3 日治時期的臺灣",
+        shortUnit: "單元3 日治時期",
+        source: "考卷 歷史1-7 · 第21題",
+        reason: "時間軸與階段混淆",
+        question: "日治時期四個歷史事件依時間先後順序排列：甲「臺灣民主國成立」；乙「首次地方議員選舉」；丙「西來庵事件」；丁「鼓勵說日語、改姓氏」。正確順序為？",
+        options: { A: "甲丙乙丁", B: "甲乙丁丙", C: "乙甲丙丁", D: "乙丁甲丙" },
+        userAnswer: "未標記（答錯）",
+        correctAnswer: "A",
+        explanation: "甲：臺灣民主國（1895）→ 丙：西來庵事件（1915）→ 乙：首次地方議員選舉（1935）→ 丁：皇民化運動說日語改姓氏（1937起）。",
+        hook: "必背年份：1895 民主國 → 1915 西來庵 → 1935 地方選舉 → 1937 皇民化。"
+      },
+      {
+        id: 13,
+        unit: "單元3 日治時期的臺灣",
+        shortUnit: "單元3 日治時期",
+        source: "考卷 歷史1-8 · 第24題",
+        reason: "相似事件與名詞混淆",
+        question: "資料描述臺灣史上某一時期的社會現象：「日本統治時期」、「現代文明與傳統文化的意識對抗」、「生活型態改變與勞役工作沉重」。其「具體例證」最適合填入？",
+        options: { A: "霧社事件", B: "臺灣民主國", C: "臺灣地方自治聯盟", D: "西來庵事件" },
+        userAnswer: "B",
+        correctAnswer: "A",
+        explanation: "1930 年霧社事件起因於總督府高壓理蕃、壓迫賽德克族傳統文化、警察欺凌及沉重的強制勞役，最終由莫那魯道領導起義。",
+        hook: "關鍵詞：原住民傳統文化對抗＋沉重勞役 ＝ 1930 霧社事件。"
+      },
+      {
+        id: 14,
+        unit: "單元3 日治時期的臺灣",
+        shortUnit: "單元3 日治時期",
+        source: "考卷 歷史1-9 · 第30題",
+        reason: "關鍵詞反射誤判",
+        question: "某時期的人口特色：「基礎：保甲制度；目的：維安與社會控制；方法：由警政體系掌握個人與戶口資料；意義：創設臺灣最早的戶籍制度」。最可能出現在哪一時期？",
+        options: { A: "1635年的臺南", B: "1721年的彰化", C: "1885年的基隆", D: "1905年的新竹" },
+        userAnswer: "B",
+        correctAnswer: "D",
+        explanation: "日治時期總督府結合傳統「保甲制度」與現代「警察制度」進行社會控制，並於 1905 年展開臺灣史上首次大規模人口普查，建立現代戶籍制度。",
+        hook: "別被「保甲」騙去清代！看到「警察掌握戶口＋最早戶籍制度」＝ 1905 日治時期。"
+      },
+      {
+        id: 15,
+        unit: "單元3 日治時期的臺灣",
+        shortUnit: "單元3 日治時期",
+        source: "考卷 歷史1-12 · 第39題",
+        reason: "時間軸與階段混淆",
+        question: "臺南安順國小沿革：1916 年設立「安順公學校」，1941 年改稱為「安順國民學校」。關於 1941 年改稱「國民學校」的原因，最可能與下列何者有關？",
+        options: { A: "為提升臺人民智由臺灣文化協會倡導", B: "因應臺灣史上第一個漢人政權的建立", C: "統治者實施差別待遇的殖民教育政策", D: "統治者因應時局在臺推動皇民化運動" },
+        userAnswer: "C",
+        correctAnswer: "D",
+        explanation: "日治初期採差別待遇（小學校／公學校／蕃人公學校）；但 1941 年皇民化運動期間，為強化戰時同化與動員，比照日本內地將初等學校一律改稱「國民學校」。",
+        hook: "年份切點：1916 設公學校（差別待遇）→ 1941 改稱國民學校（皇民化運動）。"
+      },
+
+      // 單元 4 (5)
+      {
+        id: 16,
+        unit: "單元4 戰後臺灣",
+        shortUnit: "單元4 戰後臺灣",
+        source: "講義 p.75 挑戰試題 · 第3題",
+        reason: "相似事件與名詞混淆",
+        question: "某政治人物感嘆：「當年的增額中央民意代表選舉，在美臺斷交後遭政府宣布暫停，引起無黨籍候選人強烈不滿……最終在同年引發激烈的政治衝突。」此言論指哪一事件？",
+        options: { A: "二二八事件", B: "自由中國案", C: "美麗島事件", D: "野百合學運" },
+        userAnswer: "B",
+        correctAnswer: "C",
+        explanation: "1979 年 1 月美臺斷交，政府暫停增額民代選舉，黨外人士創辦《美麗島》雜誌並於同年 12 月在高雄舉辦集會引發警民衝突，史稱「美麗島事件」。(B) 自由中國案發生於 1960 年。",
+        hook: "關鍵年份：1960 自由中國（雷震）vs 1979 美臺斷交＋美麗島事件。"
+      },
+      {
+        id: 17,
+        unit: "單元4 戰後臺灣",
+        shortUnit: "單元4 戰後臺灣",
+        source: "講義 p.75 挑戰試題 · 第5題",
+        reason: "相似事件與名詞混淆",
+        question: "臺灣傳給中央政府的電報寫道：「此次事件並非普通人民暴行……臺人治臺的排外觀念，一面造成恐怖，一面破壞秩序……現正電請陳總長迅速調派步兵一旅來臺。」這描繪何時景象？",
+        options: { A: "韓戰", B: "美麗島事件", C: "二二八事件", D: "臺人武裝抗日" },
+        userAnswer: "B",
+        correctAnswer: "C",
+        explanation: "1947 年二二八事件爆發後，行政長官陳儀一方面與民間周旋，一方面密電中央請求派兵來臺強力鎮壓，造成大批民眾與菁英傷亡。",
+        hook: "關鍵詞：臺灣傳電報給中央「調派軍隊來臺鎮壓」＝ 1947 二二八事件。"
+      },
+      {
+        id: 18,
+        unit: "單元4 戰後臺灣",
+        shortUnit: "單元4 戰後臺灣",
+        source: "講義 p.80 會考類題 · 第3題（改編114-10）",
+        reason: "時間軸與階段混淆",
+        question: "某歷史事件紀念碑設計為「有裂痕的鐘象徵受傷的人民，四柱各加『二』字橫架，合計『八』」。該事件（二二八事件）爆發後的影響最可能是下列何者？",
+        options: { A: "檢討理蕃政策，加強教育同化", B: "廢止臨時條款，終止動員戡亂", C: "傷害族群關係，阻礙民主政治", D: "宣布解除戒嚴，保障基本人權" },
+        userAnswer: "B",
+        correctAnswer: "C",
+        explanation: "二二八事件（1947）造成本省與外省族群長期隔閡，許多臺籍菁英遇難，嚴重阻礙臺灣民主政治發展。(B) 是 1991 年李登輝任內；(D) 是 1987 年蔣經國任內。",
+        hook: "二二八影響：行政長官公署改省政府；「傷害族群關係、阻礙民主」。"
+      },
+      {
+        id: 19,
+        unit: "單元4 戰後臺灣",
+        shortUnit: "單元4 戰後臺灣",
+        source: "考卷 歷史1-8 · 第26題",
+        reason: "關鍵詞反射誤判",
+        question: "某位官員任內推動的重要施政：「以軍事機構取代警察機構」、「要求在臺日人限期離開臺灣」、「實施菸酒專賣應付財政支出」。此官員最可能擔任哪一職務？",
+        options: { A: "臺灣巡撫", B: "臺灣總督", C: "臺灣省行政長官", D: "臺灣省政府主席" },
+        userAnswer: "B",
+        correctAnswer: "C",
+        explanation: "「要求在臺日人限期離開臺灣」代表已是 1945 年二戰結束、中華民國接收臺灣時期，當時由臺灣省行政長官公署（陳儀）集行政、立法、司法、軍事大權並延續專賣制度。",
+        hook: "別看到「專賣」就選總督！看到「遣返日人」＝ 戰後臺灣省行政長官（陳儀）。"
+      },
+      {
+        id: 20,
+        unit: "單元4 戰後臺灣",
+        shortUnit: "單元4 戰後臺灣",
+        source: "考卷 歷史1-13 · 第44題",
+        reason: "相似事件與名詞混淆",
+        question: "選文提及戰後初期臺灣曾發生一起嚴重的軍警衝突（二二八事件），使大量知識分子左傾。下列何者最可能是這起事件的背景或過程？",
+        options: { A: "這是一起藉由宗教號召起事的事件", B: "當時社會風氣開放且思想價值多元", C: "人民希望組織政黨卻遭到政府壓制", D: "政府從中國派兵來臺進行強力鎮壓" },
+        userAnswer: "B",
+        correctAnswer: "D",
+        explanation: "二二八事件因官員腐敗、物價飛漲及查緝私菸引爆，最終國民政府從中國大陸派軍隊來臺進行武力鎮壓。(A) 西來庵事件；(C) 自由中國案。",
+        hook: "二二八經過必考點：查緝私菸引爆 → 中央派兵來臺強力鎮壓。"
+      },
+
+      // 單元 5 (1)
+      {
+        id: 21,
+        unit: "單元5 商周至隋唐時期",
+        shortUnit: "單元5 商周至隋唐",
+        source: "講義 p.98 會考類題 · 第3題（改編114-9）",
+        reason: "關鍵詞反射誤判",
+        question: "「起初由於政權新立採和親方式，待國力穩固後北伐大敗北方民族，戰後西北各族歸附並獻上『普天下君主』的稱號，強化對西域與絲綢之路的掌控。」此內容與何者有關？",
+        options: { A: "漢武帝討伐匈奴", B: "唐太宗滅東突厥", C: "唐帝國對抗大食", D: "鮮卑人統一北方" },
+        userAnswer: "未標記（答錯）",
+        correctAnswer: "B",
+        explanation: "唐初曾對突厥採取和親，唐太宗即位後大敗東突厥，西北各族尊稱唐太宗為「天可汗」（即普天下君主之意）。",
+        hook: "別看到「和親＋絲路」就反射選漢武帝！「普天下君主＝天可汗」＝唐太宗！"
+      },
+
+      // 單元 6 (6)
+      {
+        id: 22,
+        unit: "單元6 宋元與明清時期",
+        shortUnit: "單元6 宋元明清",
+        source: "考卷 歷史2-2 · 第1題",
+        reason: "關鍵詞反射誤判",
+        question: "明帝國自 14 世紀後期起至 17 世紀，先後多次大規模修建北方防禦設施（長城）。關於明帝國最初修建長城最可能是為了防禦下列哪一外族的侵擾？",
+        options: { A: "鮮卑", B: "蒙古", C: "匈奴", D: "突厥" },
+        userAnswer: "C",
+        correctAnswer: "B",
+        explanation: "明太祖朱元璋推翻元朝後，將蒙古勢力驅逐至長城以北，明朝歷代大修長城即為了防禦北元（蒙古）南下侵擾。防禦匈奴是秦漢時期。",
+        hook: "長城防禦對象：秦漢防「匈奴」，明朝防「蒙古」！"
+      },
+      {
+        id: 23,
+        unit: "單元6 宋元與明清時期",
+        shortUnit: "單元6 宋元明清",
+        source: "講義 p.112 挑戰試題 · 第24題",
+        reason: "圖表與史料判讀",
+        question: "中國主流貨幣演變：唐代銅錢 →（甲）宋元銅錢與紙幣 →（乙）明清銅錢與白銀。下列對於甲、乙兩次轉變的解釋，何者正確？",
+        options: { A: "甲轉變是因北宋畢昇改良造紙術，紙張產量穩定", B: "乙轉變是因歐洲人購買中國商品時，以白銀支付", C: "甲轉變是因蒙古西征帶回印刷術，印刷技術進步", D: "乙轉變是因鄭和下西洋後，東南亞國家進貢白銀" },
+        userAnswer: "C",
+        correctAnswer: "B",
+        explanation: "16 世紀大航海時代後，歐洲商人攜帶大量開採自美洲的白銀來東亞購買中國絲綢、瓷器與茶葉，白銀大量流入中國，取代易貶值的紙幣成為明清主要貨幣。",
+        hook: "明清白銀來源：大航海時代，歐洲用「美洲白銀」買中國商品 → 白銀流入中國。"
+      },
+      {
+        id: 24,
+        unit: "單元6 宋元與明清時期",
+        shortUnit: "單元6 宋元明清",
+        source: "講義 p.112 挑戰試題 · 第25題",
+        reason: "相似事件與名詞混淆",
+        question: "甲國在失去首都後，與乙國簽訂外交約定：「兩國以淮水、秦嶺為界；甲國向乙國稱臣，每年繳納銀 25 萬兩、絹 25 萬匹。」該約定簽訂的背景為何？",
+        options: { A: "契丹族取得燕雲十六州", B: "鐵木真西征建立蒙古國", C: "女真人南下攻陷了汴京", D: "降將吳三桂引清軍入關" },
+        userAnswer: "A",
+        correctAnswer: "C",
+        explanation: "「失去首都（汴京）、淮水秦嶺為界、稱臣」是南宋與金（女真族）議和的內容，背景為 1127 年金軍攻陷北宋首都汴京的「靖康之禍」。(A) 為北宋與遼（契丹）的澶淵之盟，兩國以兄弟相稱。",
+        hook: "口訣：遼（契丹）稱「兄弟」；金（女真）陷汴京，南宋「稱臣」畫淮水。"
+      },
+      {
+        id: 25,
+        unit: "單元6 宋元與明清時期",
+        shortUnit: "單元6 宋元明清",
+        source: "講義 p.113 跨科整合 · 第30題",
+        reason: "關鍵詞反射誤判",
+        question: "故宮「漫長的 16 世紀（1450–1640 年）」東西文化交流特展，呈現大航海時代歐亞交流與全球化。下列哪一文物最適合放入此特展？",
+        options: { A: "大量輸往海外的中國銀元寶", B: "呈現汴京繁華的清明上河圖", C: "蒙古驛站體系的交通網路圖", D: "天主教傳教士繪製的全球地圖" },
+        userAnswer: "未標記（答錯）",
+        correctAnswer: "D",
+        explanation: "16 世紀末（明末）耶穌會傳教士利瑪竇來華，將西方天文、地理知識傳入並繪製世界地圖（《坤輿萬國全圖》）。注意 (A) 錯在方向：白銀是大量「輸入」中國，而非輸往海外！",
+        hook: "注意方向：16世紀白銀是「輸入」中國；明末交流代表是利瑪竇畫世界地圖。"
+      },
+      {
+        id: 26,
+        unit: "單元6 宋元與明清時期",
+        shortUnit: "單元6 宋元明清",
+        source: "講義 p.114 會考類題 · 第1題（改編114-32）",
+        reason: "關鍵詞反射誤判",
+        question: "中國皇帝遣使赴真臘（吳哥國），使團包括出身「漢族南人」的周達觀，回國後寫成《真臘風土記》。上述使團的派遣最可能發生於何時何地？",
+        options: { A: "西元前二世紀的長安", B: "西元七世紀的長安", C: "西元十三世紀的大都", D: "西元十五世紀的北京" },
+        userAnswer: "未標記（答錯）",
+        correctAnswer: "C",
+        explanation: "元朝實行四等種族差別待遇：蒙古人、色目人、漢人、南人（原南宋統治區人民）。看到「南人」即可秒判為 13 世紀的元朝，首都為大都。",
+        hook: "秒殺線索：「色目人、南人」＝ 元朝（13世紀，首都大都）。"
+      },
+      {
+        id: 27,
+        unit: "單元6 宋元與明清時期",
+        shortUnit: "單元6 宋元明清",
+        source: "講義 p.114 會考類題 · 第2題（改編112-35）",
+        reason: "圖表與史料判讀",
+        question: "疆域圖顯示某政權在首都與 26 個地點設立天文觀測臺（涵蓋蒙古高原、西藏、東北與海南島），以編製全國通用曆法。此政權最可能是下列何者？",
+        options: { A: "遼", B: "金", C: "元", D: "明" },
+        userAnswer: "未標記（答錯）",
+        correctAnswer: "C",
+        explanation: "遼、金未統一中國南方；明朝疆域不含蒙古高原與西藏；唯有「元朝」疆域同時包含蒙古高原、西藏與中國全境。",
+        hook: "疆域判圖：北包蒙古、西含西藏、南及南海 ＝ 元朝（郭守敬《授時曆》）。"
+      },
+
+      // 單元 7 (2)
+      {
+        id: 28,
+        unit: "單元7 西力衝擊下的晚清與東亞",
+        shortUnit: "單元7 晚清與東亞",
+        source: "講義 p.128 挑戰試題 · 第22題",
+        reason: "關鍵詞反射誤判",
+        question: "19 世紀中太平天國主張男女平等、禁纏足，雖遭剿滅，但晚清婦女角色轉變與新思潮在當時最可能實踐於下列哪一方面？",
+        options: { A: "主張培育新國民，女子接受新式教育，得以獨立自主", B: "鼓吹西方「三從四德」觀念，女性逐漸脫離家庭束縛", C: "《南京條約》後，外國來華設廠者增，增加婦女就業機會", D: "婚姻自主觀念萌芽，以「媒妁之言」取代「父母之命」" },
+        userAnswer: "B",
+        correctAnswer: "A",
+        explanation: "晚清受西方平權思潮影響，新知識分子提倡女權、不纏足與興辦女學，讓女子接受新式教育。(B)「三從四德」是中國傳統觀念；(C) 設廠是《馬關條約》後；(D) 媒妁之言也是傳統習俗。",
+        hook: "審題排雷：「三從四德、媒妁之言」都是中國傳統觀念，絕非西方新思潮！"
+      },
+      {
+        id: 29,
+        unit: "單元7 西力衝擊下的晚清與東亞",
+        shortUnit: "單元7 晚清與東亞",
+        source: "講義 p.129 挑戰試題 · 第27題",
+        reason: "時間軸與階段混淆",
+        question: "上海公共租界工部局成立於 19 世紀中期，在租界內實行自治並掌管警政與城市建設。該組織創立之初，區域內最可能有哪一現象？",
+        options: { A: "日本人在區域內廣設工廠製造商品", B: "區域內的京師大學堂改稱北京大學", C: "林則徐前往該區積極查禁鴉片走私", D: "該區的知識分子利用報刊傳播新知" },
+        userAnswer: "A",
+        correctAnswer: "D",
+        explanation: "19 世紀中期（鴉片戰爭後）上海開港並設租界，成為接觸西方的窗口，西式報刊雜誌（如《申報》）在此興起。(A) 外商設廠始於 1895 年《馬關條約》；(B) 在北京；(C) 在廣州。",
+        hook: "條約時間切點：1842 南京條約（開港設租界、辦報）→ 1895 馬關條約（才可設廠）。"
+      },
+
+      // 單元 8 (2)
+      {
+        id: 30,
+        unit: "單元8 中華民國的建立與社會變遷",
+        shortUnit: "單元8 民國建立與變遷",
+        source: "考卷 歷史2-2 · 第4題",
+        reason: "相似事件與名詞混淆",
+        question: "新文化運動期間傳入中國的某一西方思想，在五四運動後蔚為熱潮：社會主義研究會在北大成立、《新青年》出版馬克思主義特刊、陳獨秀成為該政黨領袖。此思想最可能是？",
+        options: { A: "人文主義", B: "共產主義", C: "民族主義", D: "新帝國主義" },
+        userAnswer: "A",
+        correctAnswer: "B",
+        explanation: "五四運動後知識分子對西方帝國主義失望，轉而接受馬克思主義／共產主義，並於 1921 年由陳獨秀等人創立中國共產黨。(A) 人文主義屬歐洲文藝復興時期。",
+        hook: "關鍵詞：社會主義＋馬克思主義＋陳獨秀創黨 ＝ 共產主義。"
+      },
+      {
+        id: 31,
+        unit: "單元8 中華民國的建立與社會變遷",
+        shortUnit: "單元8 民國建立與變遷",
+        source: "考卷 歷史2-3 · 第6題",
+        reason: "相似事件與名詞混淆",
+        question: "某歷史人物從德國回國後擔任教育總長，後來回中國擔任北京大學校長，倡導自由之風，使北大成為新文化運動的重鎮，被譽為永遠的校長。他最可能是下列哪一位？",
+        options: { A: "胡適", B: "魯迅", C: "蔡元培", D: "陳獨秀" },
+        userAnswer: "A",
+        correctAnswer: "C",
+        explanation: "蔡元培任北京大學校長時主張「思想自由，兼容並包」，延攬陳獨秀、胡適等新派學者任教，使北大成為新文化運動中心。",
+        hook: "人物配對：蔡元培（北大校長）｜胡適（白話文）｜陳獨秀（《新青年》）｜魯迅（白話小說）。"
+      },
+
+      // 單元 9 (3)
+      {
+        id: 32,
+        unit: "單元9 現代國家的挑戰與變局",
+        shortUnit: "單元9 現代國家挑戰",
+        source: "講義 p.159 挑戰試題 · 第25題",
+        reason: "圖表與史料判讀",
+        question: "美國政府針對中國被全面入侵前（1928–1936 年）的發展製作統計圖：飛行航線、機動車輛、工廠、高中與小學數量皆大幅成長。此圖顯示何種發展意義？",
+        options: { A: "提升國家實力，推動基礎建設", B: "配合南進政策，改善投資環境", C: "培育充足武力，討伐北方軍閥", D: "積極進行建設，營造帝制輿論" },
+        userAnswer: "B",
+        correctAnswer: "A",
+        explanation: "1927–1937 年為國民政府的「十年建設」時期（訓政時期），積極推動交通、教育、經濟與關稅自主，奠定日後對日抗戰基礎。(B) 南進政策是日本在臺灣推動的政策。",
+        hook: "年份＋主體確認：1927–1937 中國國民政府 ＝「十年建設」（不是日本南進政策）。"
+      },
+      {
+        id: 33,
+        unit: "單元9 現代國家的挑戰與變局",
+        shortUnit: "單元9 現代國家挑戰",
+        source: "講義 p.161 會考類題 · 第5題（改編114-8）",
+        reason: "時間軸與階段混淆",
+        question: "美、英、中、荷組成「ABCD 包圍網」對日本實施經濟制裁，美國進一步全面禁運石油。日本為突破包圍網，最終導致日美爆發新的軍事衝突，最可能是下列何者？",
+        options: { A: "投下原子彈", B: "九一八事變", C: "盧溝橋事變", D: "珍珠港事件" },
+        userAnswer: "B",
+        correctAnswer: "D",
+        explanation: "1941 年底日本為突破美國石油禁運與 ABCD 包圍網，偷襲美國太平洋艦隊基地「珍珠港」，引爆太平洋戰爭，美國正式對日宣戰。(B) 1931 侵東北；(C) 1937 全面抗戰。",
+        hook: "抗戰與二戰四節點：1931 九一八 → 1937 盧溝橋 → 1941 珍珠港 → 1945 原子彈。"
+      },
+      {
+        id: 34,
+        unit: "單元9 現代國家的挑戰與變局",
+        shortUnit: "單元9 現代國家挑戰",
+        source: "考卷 113NA06-S p.10 · 第39題",
+        reason: "時間軸與階段混淆",
+        question: "1927 年 4 月 4 日，美國知名雜誌封面人物是「總司令蔣介石」。以年代推論，這顯示當時美國開始關注中國哪項局勢發展？",
+        options: { A: "國民黨在蘇聯協助下於黃埔建軍", B: "國民革命軍進行北伐並清掃共黨", C: "國民政府以黨領政展開訓政時期", D: "二次大戰期間與同盟國並肩作戰" },
+        userAnswer: "A",
+        correctAnswer: "B",
+        explanation: "1926–1928 年蔣中正任國民革命軍總司令率軍北伐，並於 1927 年 4 月發動「清黨」清掃共產黨員。(A) 黃埔建軍為 1924 年；(C) 訓政始於 1928 年底北伐完成後；(D) 為 1941 年後。",
+        hook: "民國關鍵年代：1924 黃埔建軍 → 1926–28 北伐（1927清黨）→ 1928 訓政十年建設。"
+      }
+    ];
+
+    // ==================== FLASHCARDS DATA (12 HIGH-YIELD PAIRS) ====================
+    const FLASHCARDS = [
+      {
+        category: "單元1 · 政權辨析",
+        front: "郭懷一事件 vs 朱一貴事件",
+        hint: "哪一個是荷蘭時期？哪一個是清代？",
+        back: "<strong>郭懷一事件（1652）</strong>：荷蘭統治時期，漢人不滿重稅與壓迫而起義。<br><strong>朱一貴、林爽文、戴潮春</strong>：清帝國時期臺灣三大民變。",
+        hook: "速記：荷蘭「郭懷一」，清代「朱林戴」。"
+      },
+      {
+        category: "單元1 · 政權影響",
+        front: "荷蘭 vs 鄭氏政權（漢人移民）",
+        hint: "「開始招募漢人」與「漢人社會紮根」分別是誰？",
+        back: "<strong>荷蘭時期</strong>：為增加稻米蔗糖產量，<strong>開始招募</strong>漢人來臺開墾。<br><strong>鄭氏政權</strong>：建立首個漢人政權，推動軍屯與儒家文教，使漢人社會在臺<strong>紮根</strong>。",
+        hook: "速記：荷蘭「開始招」，鄭氏「來紮根」。"
+      },
+      {
+        category: "單元3 · 必考排序",
+        front: "日治時期三大統治階段順序",
+        hint: "武裝抗日、政治社會運動、皇民化運動怎麼排？",
+        back: "1. <strong>無方針主義（1895–1919）</strong>：武裝抗日（民主國、西來庵）。<br>2. <strong>內地延長主義（1919–1937）</strong>：文化協會、臺灣民眾黨、地方自治聯盟。<br>3. <strong>皇民化運動（1937–1945）</strong>：改姓氏、國民學校、高砂義勇隊赴南洋。",
+        hook: "速記：先武裝（1895）→ 中社運（1920s）→ 晚南洋（1937）。"
+      },
+      {
+        category: "單元3 · 關鍵年份",
+        front: "1916 公學校 → 1941 國民學校",
+        hint: "1941 年改稱「國民學校」反映什麼政策轉變？",
+        back: "日治初期採「差別待遇」（小學校／公學校／蕃人公學校）。<br><strong>1941 年</strong>因應戰爭推行<strong>皇民化運動</strong>，比照日本內地一律改稱「國民學校」，1943 年實施六年義務教育。",
+        hook: "速記：見「1941 國民學校」＝皇民化運動，非差別待遇！"
+      },
+      {
+        category: "單元3 · 陷阱辨析",
+        front: "清代保甲 vs 日治保甲（1905）",
+        hint: "「結合警政體系＋臺灣最早戶籍制度」是哪個時期？",
+        back: "清代雖有保甲但無現代警政。<br><strong>日治時期</strong>將傳統保甲與現代警察結合，並於 <strong>1905 年</strong>展開首次人口普查，創設臺灣最早的現代戶籍制度。",
+        hook: "速記：保甲＋警察＋1905人口普查 ＝ 日治時期！"
+      },
+      {
+        category: "單元3 · 經濟建設",
+        front: "樟腦專賣 & 嘉南大圳 & 新式製糖",
+        hint: "這三項各對應什麼關鍵時期與政策？",
+        back: "<strong>樟腦</strong>：總督府「專賣制度」重要財源。<br><strong>新式製糖廠</strong>：<strong>1900 年代</strong>起迅速超越舊式糖廍。<br><strong>嘉南大圳</strong>：八田與一修築，配合「工業日本，農業臺灣」灌溉嘉南平原。",
+        hook: "速記：1900 新製糖、專賣抓樟腦、嘉南大圳八田與一。"
+      },
+      {
+        category: "單元4 · 政權陷阱",
+        front: "臺灣總督 vs 臺灣省行政長官",
+        hint: "都有「專賣制度」，怎麼一眼區分？",
+        back: "<strong>臺灣總督（1895–1945）</strong>：日治時期最高首長。<br><strong>臺灣省行政長官（1945–1947，陳儀）</strong>：戰後接收時期，特徵為「<strong>遣返在臺日人</strong>、以軍事取代警察、延續菸酒專賣」。",
+        hook: "速記：看到「日人限期離臺」一定是戰後陳儀（行政長官）！"
+      },
+      {
+        category: "單元4 · 戰後事件",
+        front: "二二八 vs 自由中國案 vs 美麗島",
+        hint: "三大戰後政治事件的年份與核心線索？",
+        back: "<strong>1947 二二八</strong>：查緝私菸、陳儀請中央派兵鎮壓 → 傷害族群關係、阻礙民主。<br><strong>1960 自由中國案</strong>：雷震籌組反對黨被捕。<br><strong>1979 美麗島事件</strong>：美臺斷交停辦增額選舉、高雄黨外集會衝突。",
+        hook: "速記：47派兵二二八 → 60雷震組黨 → 79斷交美麗島。"
+      },
+      {
+        category: "單元5 & 6 · 跨朝代防雷",
+        front: "漢武帝 vs 唐太宗｜秦漢長城 vs 明長城",
+        hint: "這兩組最常因為反射動作答錯！",
+        back: "<strong>天可汗（普天下君主）</strong>＝<strong>唐太宗</strong>滅東突厥（不是漢武帝！）。<br><strong>秦漢長城</strong>防「匈奴」；<strong>明朝長城（14世紀後）</strong>防「<strong>蒙古</strong>」。",
+        hook: "速記：天可汗＝唐太宗；明修長城防蒙古！"
+      },
+      {
+        category: "單元6 · 宋遼金元",
+        front: "宋遼（契丹）vs 宋金（女真）vs 元朝",
+        hint: "怎麼用關鍵詞 3 秒分辨？",
+        back: "<strong>宋遼（契丹）</strong>：澶淵之盟、歲幣、<strong>兄弟相稱</strong>。<br><strong>宋金（女真）</strong>：靖康之禍攻陷汴京、南宋<strong>稱臣</strong>、淮水秦嶺為界。<br><strong>元朝（蒙古）</strong>：四等種族（<strong>南人</strong>）、13世紀大都、版圖含蒙古西藏。",
+        hook: "速記：遼兄弟、金稱臣、南人就是元！"
+      },
+      {
+        category: "單元6 & 7 · 貿易與條約",
+        front: "明清白銀流向 & 南京 vs 馬關條約",
+        hint: "白銀是流入還是流出？外商何時可設廠？",
+        back: "<strong>16世紀大航海</strong>：美洲白銀大量<strong>流入</strong>中國（歐洲買絲瓷），取代紙幣。<br><strong>1842 南京條約</strong>：開五口、設租界（報刊傳新知）。<br><strong>1895 馬關條約</strong>：日本才取得「通商口岸<strong>設廠</strong>」特權。",
+        hook: "速記：白銀進中國；南京開港辦報，馬關才准設廠！"
+      },
+      {
+        category: "單元8 & 9 · 民國關鍵年份",
+        front: "1924 → 1927 → 1931 → 1937 → 1941",
+        hint: "民國史最常考的五個時間切點！",
+        back: "<strong>1924</strong>：聯俄容共、黃埔建軍。<br><strong>1927</strong>：北伐期間蔣中正清黨（國共決裂）。<br><strong>1927–37</strong>：十年建設（基礎建設大增）。<br><strong>1931</strong>：九一八事變（東北滿洲國）。<br><strong>1937</strong>：盧溝橋全面抗戰 → <strong>1941</strong>：ABCD包圍網、珍珠港事件。",
+        hook: "速記：24黃埔 → 27北伐清黨 → 31九一八 → 37盧溝橋 → 41珍珠港。"
+      }
+    ];
+
+    // ==================== STATE ====================
+    const STORAGE_KEY = "jh_history_mastered_v1";
+    let masteredIds = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) masteredIds = new Set(saved);
+    } catch (e) {
+      masteredIds = new Set();
+    }
+
+    function saveMastered() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredIds]));
+      } catch (e) {}
+    }
+
+    let currentTab = "dashboard";
+    let hideAnswers = true;
+    let fcIndex = 0;
+
+    // Quiz State
+    let quizQueue = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let quizWrongList = [];
+
+    // Chart instances
+    let unitChartInst = null;
+    let reasonChartInst = null;
+
+    // ==================== HELPERS ====================
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      el.classList.remove("toast-enter");
+      void el.offsetWidth;
+      el.classList.add("toast-enter");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    function updateMasteryDisplays() {
+      const count = masteredIds.size;
+      const total = MISTAKES.length;
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+      document.getElementById("headerMasteredCount").textContent = count;
+      document.getElementById("kpiMasteredPct").textContent = pct;
+      document.getElementById("kpiMasteredBar").style.width = pct + "%";
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      ["dashboard", "mistakes", "quiz", "notes"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.getElementById("mobileNav").classList.add("hidden");
+      if (tabName === "mistakes") renderMistakes();
+      if (tabName === "dashboard") renderCharts();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== CHARTS ====================
+    function renderCharts() {
+      const unitCounts = {};
+      MISTAKES.forEach(m => {
+        unitCounts[m.shortUnit] = (unitCounts[m.shortUnit] || 0) + 1;
+      });
+      const sortedUnits = Object.entries(unitCounts).sort((a, b) => b[1] - a[1]);
+      const uLabels = sortedUnits.map(x => x[0]);
+      const uValues = sortedUnits.map(x => x[1]);
+      const uColors = uValues.map(v => v >= 5 ? "#dc2626" : v >= 3 ? "#d97706" : "#3b82f6");
+
+      if (unitChartInst) unitChartInst.destroy();
+      const ctxU = document.getElementById("unitChart").getContext("2d");
+      unitChartInst = new Chart(ctxU, {
+        type: "bar",
+        data: {
+          labels: uLabels,
+          datasets: [{
+            label: "錯題數",
+            data: uValues,
+            backgroundColor: uColors,
+            borderRadius: 6,
+            barThickness: 20
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const clickedShort = uLabels[elements[0].index];
+              const match = MISTAKES.find(m => m.shortUnit === clickedShort);
+              if (match) {
+                document.getElementById("filterUnit").value = match.unit;
+                switchTab("mistakes");
+                showToast("已篩選：" + match.unit);
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${ctx.raw} 題（佔 ${((ctx.raw / MISTAKES.length) * 100).toFixed(1)}%）`
+              }
+            }
+          },
+          scales: {
+            x: { beginAtZero: true, ticks: { stepSize: 2 } },
+            y: { grid: { display: false }, ticks: { font: { size: 12 } } }
+          }
+        }
+      });
+
+      const reasonCounts = {};
+      MISTAKES.forEach(m => {
+        reasonCounts[m.reason] = (reasonCounts[m.reason] || 0) + 1;
+      });
+      const rEntries = Object.entries(reasonCounts).sort((a, b) => b[1] - a[1]);
+      if (rEntries.length > 0) {
+        const [topName, topVal] = rEntries[0];
+        document.getElementById("kpiTopReasonTitle").textContent = topName;
+        document.getElementById("kpiTopReasonSub").textContent = `${topVal} 題 · 佔 ${((topVal / MISTAKES.length) * 100).toFixed(1)}%`;
+      }
+
+      if (reasonChartInst) reasonChartInst.destroy();
+      const ctxR = document.getElementById("reasonChart").getContext("2d");
+      reasonChartInst = new Chart(ctxR, {
+        type: "doughnut",
+        data: {
+          labels: rEntries.map(x => x[0]),
+          datasets: [{
+            data: rEntries.map(x => x[1]),
+            backgroundColor: ["#1e3a5f", "#d97706", "#dc2626", "#0d9488"],
+            borderWidth: 2,
+            borderColor: "#ffffff"
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "58%",
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, padding: 14, font: { size: 12 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${ctx.label}：${ctx.raw} 題（${((ctx.raw / MISTAKES.length) * 100).toFixed(1)}%）`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // ==================== POPULATE UNIT DROPDOWNS ====================
+    function populateUnitOptions() {
+      const units = [...new Set(MISTAKES.map(m => m.unit))];
+      const filterUnit = document.getElementById("filterUnit");
+      const quizScope = document.getElementById("quizScope");
+
+      units.forEach(u => {
+        const count = MISTAKES.filter(m => m.unit === u).length;
+        const opt1 = document.createElement("option");
+        opt1.value = u;
+        opt1.textContent = `${u}（${count} 題）`;
+        filterUnit.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = "UNIT:" + u;
+        opt2.textContent = `單獨練習：${u}（${count} 題）`;
+        quizScope.appendChild(opt2);
+      });
+    }
+
+    // ==================== MISTAKE BANK RENDER ====================
+    function renderMistakes() {
+      const unitVal = document.getElementById("filterUnit").value;
+      const reasonVal = document.getElementById("filterReason").value;
+      const statusVal = document.getElementById("filterStatus").value;
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = MISTAKES.filter(m => {
+        if (unitVal !== "ALL" && m.unit !== unitVal) return false;
+        if (reasonVal !== "ALL" && m.reason !== reasonVal) return false;
+        const isM = masteredIds.has(m.id);
+        if (statusVal === "MASTERED" && !isM) return false;
+        if (statusVal === "UNMASTERED" && isM) return false;
+        if (query) {
+          const hay = (m.question + m.explanation + m.hook + m.unit + m.source + Object.values(m.options).join(" ")).toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("visibleCount").textContent = filtered.length;
+      const container = document.getElementById("mistakesContainer");
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-slate-200 text-slate-500">
+            <p class="font-semibold text-slate-700">找不到符合條件的錯題</p>
+            <p class="text-xs mt-1">請嘗試放寬篩選條件或清除搜尋關鍵字</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(m => {
+        const isMastered = masteredIds.has(m.id);
+        const optsHtml = ["A", "B", "C", "D"].map(k => {
+          let cls = "border-slate-200 bg-slate-50/70 text-slate-700";
+          let badge = "";
+          if (!hideAnswers) {
+            if (k === m.correctAnswer) {
+              cls = "border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold";
+              badge = `<span class="ml-auto text-xs font-bold text-emerald-700">✓ 正解</span>`;
+            } else if (k === m.userAnswer) {
+              cls = "border-rose-300 bg-rose-50 text-rose-800 line-through decoration-rose-400";
+              badge = `<span class="ml-auto text-xs font-bold text-rose-600">✗ 原誤選</span>`;
+            }
+          }
+          return `<div class="px-3 py-2 rounded-lg border text-xs sm:text-sm flex items-center gap-2 ${cls}">
+            <span class="font-bold">(${k})</span><span>${m.options[k]}</span>${badge}
+          </div>`;
+        }).join("");
+
+        return `
+          <article class="bg-white rounded-2xl p-5 border ${isMastered ? "border-emerald-200 bg-emerald-50/10" : "border-slate-200"} shadow-sm space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#1e3a5f] text-white">#${m.id}</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">${m.unit}</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">${m.reason}</span>
+                <span class="text-xs text-slate-400">${m.source}</span>
+              </div>
+              <button data-toggle-master="${m.id}" class="px-3 py-1 rounded-full text-xs font-semibold border transition flex items-center gap-1 ${isMastered ? "bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700" : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"}">
+                ${isMastered ? "✓ 已精熟" : "標記已精熟"}
+              </button>
+            </div>
+
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${m.question}</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+
+            ${hideAnswers ? `
+              <button data-reveal-single="${m.id}" class="text-xs font-semibold text-[#1e3a5f] hover:underline">點擊偷看本題正解與解析</button>
+              <div id="reveal-box-${m.id}" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs sm:text-sm space-y-2">
+                <p><strong class="text-rose-700">錯誤原因分析：</strong><span class="text-slate-700">${m.reason}${m.userAnswer && m.userAnswer.length === 1 ? `（原誤選 ${m.userAnswer}）` : ""}</span></p>
+                <p class="text-slate-700 leading-relaxed"><strong class="text-emerald-700">正確解題步驟（正解 ${m.correctAnswer}）：</strong>${m.explanation}</p>
+                <p class="text-amber-800 font-semibold bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">💡 同類型複習建議：${m.hook}</p>
+              </div>
+            ` : `
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs sm:text-sm space-y-2">
+                <p><strong class="text-rose-700">錯誤原因分析：</strong><span class="text-slate-700">${m.reason}${m.userAnswer && m.userAnswer.length === 1 ? `（原誤選 ${m.userAnswer}）` : ""}</span></p>
+                <p class="text-slate-700 leading-relaxed"><strong class="text-emerald-700">正確解題步驟（正解 ${m.correctAnswer}）：</strong>${m.explanation}</p>
+                <p class="text-amber-800 font-semibold bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">💡 同類型複習建議：${m.hook}</p>
+              </div>
+            `}
+          </article>`;
+      }).join("");
+    }
+
+    // ==================== QUIZ ENGINE ====================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz(customPool = null) {
+      let pool = customPool;
+      if (!pool) {
+        const scope = document.getElementById("quizScope").value;
+        if (scope === "UNMASTERED") {
+          pool = MISTAKES.filter(m => !masteredIds.has(m.id));
+          if (pool.length === 0) {
+            showToast("太棒了！所有錯題都已精熟，改為全部題目測驗");
+            pool = [...MISTAKES];
+          }
+        } else if (scope === "PRIORITY") {
+          const priorityUnits = ["單元3 日治時期的臺灣", "單元6 宋元與明清時期", "單元4 戰後臺灣"];
+          pool = MISTAKES.filter(m => priorityUnits.includes(m.unit));
+        } else if (scope.startsWith("UNIT:")) {
+          const u = scope.slice(5);
+          pool = MISTAKES.filter(m => m.unit === u);
+        } else {
+          pool = [...MISTAKES];
+        }
+        const limit = parseInt(document.getElementById("quizCount").value, 10);
+        pool = shuffle(pool).slice(0, limit);
+      } else {
+        pool = shuffle(pool);
+      }
+
+      quizQueue = pool;
+      quizIdx = 0;
+      quizScore = 0;
+      quizWrongList = [];
+
+      document.getElementById("quizSetupPanel").classList.add("hidden");
+      document.getElementById("quizResultPanel").classList.add("hidden");
+      document.getElementById("quizActivePanel").classList.remove("hidden");
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQueue[quizIdx];
+      quizAnswered = false;
+
+      document.getElementById("quizProgressText").textContent = `第 ${quizIdx + 1} / ${quizQueue.length} 題`;
+      document.getElementById("quizScoreLive").textContent = `目前答對：${quizScore} 題`;
+      document.getElementById("quizProgressBar").style.width = `${((quizIdx + 1) / quizQueue.length) * 100}%`;
+      document.getElementById("quizUnitBadge").textContent = q.unit;
+      document.getElementById("quizSourceBadge").textContent = q.source;
+      document.getElementById("quizQuestionText").textContent = q.question;
+
+      document.getElementById("quizFeedbackBox").classList.add("hidden");
+      document.getElementById("quizNextBtn").classList.add("hidden");
+      document.getElementById("quizMarkMasteredBtn").classList.add("hidden");
+
+      const optsBox = document.getElementById("quizOptionsBox");
+      optsBox.innerHTML = ["A", "B", "C", "D"].map(k => `
+        <button data-quiz-opt="${k}" class="w-full text-left px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-[#1e3a5f] text-sm font-medium text-slate-800 transition flex items-start gap-2.5">
+          <span class="font-bold text-[#1e3a5f] shrink-0">(${k})</span>
+          <span>${q.options[k]}</span>
+        </button>
+      `).join("");
+    }
+
+    function handleQuizAnswer(choice) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = quizQueue[quizIdx];
+      const isCorrect = choice === q.correctAnswer;
+      if (isCorrect) {
+        quizScore++;
+      } else {
+        quizWrongList.push(q);
+      }
+      document.getElementById("quizScoreLive").textContent = `目前答對：${quizScore} 題`;
+
+      document.querySelectorAll("[data-quiz-opt]").forEach(btn => {
+        btn.disabled = true;
+        const k = btn.dataset.quizOpt;
+        btn.classList.remove("hover:bg-slate-50", "hover:border-[#1e3a5f]");
+        if (k === q.correctAnswer) {
+          btn.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-900", "font-bold");
+        } else if (k === choice && !isCorrect) {
+          btn.classList.add("border-rose-500", "bg-rose-50", "text-rose-800");
+        } else {
+          btn.classList.add("opacity-60");
+        }
+      });
+
+      const fbBox = document.getElementById("quizFeedbackBox");
+      const fbTitle = document.getElementById("quizFeedbackTitle");
+      fbBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+      if (isCorrect) {
+        fbBox.classList.add("bg-emerald-50", "border-emerald-200");
+        fbTitle.innerHTML = `<span class="text-emerald-700">✓ 答對了！觀念已經建立起來囉</span>`;
+        if (!masteredIds.has(q.id)) {
+          const mBtn = document.getElementById("quizMarkMasteredBtn");
+          mBtn.classList.remove("hidden");
+          mBtn.textContent = "✓ 標記本題為已精熟";
+          mBtn.disabled = false;
+        }
+      } else {
+        fbBox.classList.add("bg-rose-50", "border-rose-200");
+        fbTitle.innerHTML = `<span class="text-rose-700">✗ 再記一次！正確答案是 (${q.correctAnswer})</span>`;
+      }
+
+      document.getElementById("quizFeedbackExplain").textContent = q.explanation;
+      document.getElementById("quizFeedbackHook").textContent = "💡 " + q.hook;
+
+      const nextBtn = document.getElementById("quizNextBtn");
+      nextBtn.classList.remove("hidden");
+      nextBtn.innerHTML = quizIdx < quizQueue.length - 1
+        ? `下一題 <i data-lucide="arrow-right" class="w-4 h-4"></i>`
+        : `查看測驗成績 <i data-lucide="flag" class="w-4 h-4"></i>`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function finishQuiz() {
+      document.getElementById("quizActivePanel").classList.add("hidden");
+      document.getElementById("quizResultPanel").classList.remove("hidden");
+
+      const total = quizQueue.length;
+      const pct = total > 0 ? Math.round((quizScore / total) * 100) : 0;
+      document.getElementById("quizFinalPct").textContent = pct + "%";
+      document.getElementById("quizResultSummary").textContent = `本次共測驗 ${total} 題，答對 ${quizScore} 題，答錯 ${quizWrongList.length} 題。`;
+
+      const retryBtn = document.getElementById("retryWrongOnlyBtn");
+      const listEl = document.getElementById("quizWrongReviewList");
+      if (quizWrongList.length > 0) {
+        retryBtn.classList.remove("hidden");
+        listEl.innerHTML = `<p class="text-xs font-bold text-slate-600 mb-1">本次仍答錯題目速覽：</p>` +
+          quizWrongList.map(w => `
+            <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200 text-xs space-y-1">
+              <div class="font-bold text-slate-900">#${w.id}（${w.shortUnit}）正解：(${w.correctAnswer}) ${w.options[w.correctAnswer]}</div>
+              <div class="text-amber-900">💡 ${w.hook}</div>
+            </div>
+          `).join("");
+      } else {
+        retryBtn.classList.add("hidden");
+        listEl.innerHTML = `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold text-center">全數答對！這批錯題你已經完全克服了 🎉</div>`;
+      }
+    }
+
+    // ==================== FLASHCARDS ====================
+    function renderFlashcard() {
+      const card = FLASHCARDS[fcIndex];
+      document.getElementById("flashcardCounter").textContent = `${fcIndex + 1} / ${FLASHCARDS.length}`;
+      document.getElementById("fcCategory").textContent = card.category;
+      document.getElementById("fcFrontTitle").textContent = card.front;
+      document.getElementById("fcFrontHint").textContent = card.hint;
+      document.getElementById("fcBackContent").innerHTML = card.back;
+      document.getElementById("fcBackHook").textContent = "💡 " + card.hook;
+      document.getElementById("flashcardInner").classList.remove("is-flipped");
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.addEventListener("DOMContentLoaded", () => {
+      populateUnitOptions();
+      updateMasteryDisplays();
+      renderCharts();
+      renderMistakes();
+      renderFlashcard();
+      if (window.lucide) lucide.createIcons();
+
+      // Nav tabs
+      document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+        document.getElementById("mobileNav").classList.toggle("hidden");
+      });
+
+      // Jump from dashboard cards to specific unit
+      document.querySelectorAll("[data-jump-unit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("filterUnit").value = btn.dataset.jumpUnit;
+          document.getElementById("filterReason").value = "ALL";
+          document.getElementById("filterStatus").value = "ALL";
+          document.getElementById("searchInput").value = "";
+          switchTab("mistakes");
+        });
+      });
+
+      // Start priority quiz from dashboard
+      document.getElementById("startPriorityQuizBtn").addEventListener("click", () => {
+        document.getElementById("quizScope").value = "PRIORITY";
+        document.getElementById("quizCount").value = "10";
+        switchTab("quiz");
+        startQuiz();
+      });
+
+      // Filters
+      ["filterUnit", "filterReason", "filterStatus"].forEach(id => {
+        document.getElementById(id).addEventListener("change", renderMistakes);
+      });
+      document.getElementById("searchInput").addEventListener("input", renderMistakes);
+      document.getElementById("hideAnswersToggle").addEventListener("change", e => {
+        hideAnswers = e.target.checked;
+        renderMistakes();
+      });
+      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+        document.getElementById("filterUnit").value = "ALL";
+        document.getElementById("filterReason").value = "ALL";
+        document.getElementById("filterStatus").value = "ALL";
+        document.getElementById("searchInput").value = "";
+        renderMistakes();
+      });
+
+      // Delegation for Mistake Cards (mastered toggle & reveal single)
+      document.getElementById("mistakesContainer").addEventListener("click", e => {
+        const mBtn = e.target.closest("[data-toggle-master]");
+        if (mBtn) {
+          const id = parseInt(mBtn.dataset.toggleMaster, 10);
+          if (masteredIds.has(id)) {
+            masteredIds.delete(id);
+            showToast(`已取消 #${id} 精熟標記`);
+          } else {
+            masteredIds.add(id);
+            showToast(`已將 #${id} 標記為精熟！`);
+          }
+          saveMastered();
+          updateMasteryDisplays();
+          renderMistakes();
+          return;
+        }
+        const rBtn = e.target.closest("[data-reveal-single]");
+        if (rBtn) {
+          const id = rBtn.dataset.revealSingle;
+          const box = document.getElementById("reveal-box-" + id);
+          if (box) box.classList.toggle("hidden");
+        }
+      });
+
+      // Quiz controls
+      document.getElementById("startQuizBtn").addEventListener("click", () => startQuiz());
+      document.getElementById("quizOptionsBox").addEventListener("click", e => {
+        const btn = e.target.closest("[data-quiz-opt]");
+        if (btn) handleQuizAnswer(btn.dataset.quizOpt);
+      });
+      document.getElementById("quizNextBtn").addEventListener("click", () => {
+        if (quizIdx < quizQueue.length - 1) {
+          quizIdx++;
+          renderQuizQuestion();
+        } else {
+          finishQuiz();
+        }
+      });
+      document.getElementById("quizMarkMasteredBtn").addEventListener("click", () => {
+        const q = quizQueue[quizIdx];
+        masteredIds.add(q.id);
+        saveMastered();
+        updateMasteryDisplays();
+        const mBtn = document.getElementById("quizMarkMasteredBtn");
+        mBtn.textContent = "✓ 已加入精熟清單";
+        mBtn.disabled = true;
+        showToast(`太棒了！#${q.id} 已標記為已精熟`);
+      });
+      document.getElementById("quitQuizBtn").addEventListener("click", () => {
+        document.getElementById("quizActivePanel").classList.add("hidden");
+        document.getElementById("quizSetupPanel").classList.remove("hidden");
+      });
+      document.getElementById("backToQuizSetupBtn").addEventListener("click", () => {
+        document.getElementById("quizResultPanel").classList.add("hidden");
+        document.getElementById("quizSetupPanel").classList.remove("hidden");
+      });
+      document.getElementById("retryWrongOnlyBtn").addEventListener("click", () => {
+        startQuiz([...quizWrongList]);
+      });
+
+      // Flashcards
+      const fcInner = document.getElementById("flashcardInner");
+      fcInner.addEventListener("click", () => fcInner.classList.toggle("is-flipped"));
+      document.getElementById("fcFlipBtn").addEventListener("click", () => fcInner.classList.toggle("is-flipped"));
+      document.getElementById("fcPrevBtn").addEventListener("click", () => {
+        fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+        renderFlashcard();
+      });
+      document.getElementById("fcNextBtn").addEventListener("click", () => {
+        fcIndex = (fcIndex + 1) % FLASHCARDS.length;
+        renderFlashcard();
+      });
+    });
+  </script>
+</body>
+</html>
