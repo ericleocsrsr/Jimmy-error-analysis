@@ -977,12 +977,251 @@
       renderFlashcard();
     });
 
+    // ==================== SYNC & BACKUP (URL / CODE / JSON) ====================
+    let pendingIncomingMap = null;
+
+    function idsToBitsetB64(ids) {
+      const valid = [...ids].map(Number).filter(n => Number.isInteger(n) && n > 0);
+      if (valid.length === 0) return "";
+      const maxId = Math.max(...valid);
+      const bytes = new Uint8Array(Math.ceil(maxId / 8));
+      valid.forEach(id => {
+        const idx = id - 1;
+        bytes[idx >> 3] |= 1 << (idx & 7);
+      });
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function bitsetB64ToIds(b64) {
+      if (!b64) return [];
+      const pad = b64.length % 4 === 0 ? "" : "=".repeat(4 - (b64.length % 4));
+      const bin = atob(b64.replace(/-/g, "+").replace(/_/g, "/") + pad);
+      const ids = [];
+      for (let i = 0; i < bin.length; i++) {
+        const byte = bin.charCodeAt(i);
+        for (let b = 0; b < 8; b++) {
+          if (byte & (1 << b)) ids.push(i * 8 + b + 1);
+        }
+      }
+      return ids;
+    }
+
+    function collectAllProgress() {
+      const map = {};
+      SUBJECTS.forEach(s => {
+        const ids = [...readMasteredSet(s.storageKey)].sort((a, b) => a - b);
+        if (ids.length > 0) map[s.id] = ids;
+      });
+      return map;
+    }
+
+    function encodeSyncCode() {
+      const parts = [];
+      SUBJECTS.forEach(s => {
+        const b64 = idsToBitsetB64(readMasteredSet(s.storageKey));
+        if (b64) parts.push(`${s.id}:${b64}`);
+      });
+      return "v1." + parts.join(".");
+    }
+
+    function decodeSyncInput(rawText) {
+      const text = (rawText || "").trim();
+      if (!text) throw new Error("請先貼上同步連結或同步碼");
+
+      // Support raw JSON backup text too
+      if (text.startsWith("{")) {
+        const parsed = JSON.parse(text);
+        if (parsed && parsed.subjects && typeof parsed.subjects === "object") {
+          return parsed.subjects;
+        }
+        throw new Error("JSON 備份格式不正確");
+      }
+
+      let code = text;
+      const hashIdx = code.indexOf("#sync=");
+      if (hashIdx !== -1) code = code.slice(hashIdx + 6);
+      const queryIdx = code.indexOf("sync=");
+      if (hashIdx === -1 && queryIdx !== -1) code = code.slice(queryIdx + 5).split("&")[0];
+      code = decodeURIComponent(code).trim();
+
+      if (!code.startsWith("v1.")) throw new Error("無法辨識的同步碼格式");
+      const body = code.slice(3);
+      const map = {};
+      if (!body) return map;
+      body.split(".").forEach(seg => {
+        const sep = seg.indexOf(":");
+        if (sep === -1) return;
+        const sid = seg.slice(0, sep);
+        const b64 = seg.slice(sep + 1);
+        map[sid] = bitsetB64ToIds(b64);
+      });
+      return map;
+    }
+
+    function applyImportedProgress(map, mode) {
+      let totalImported = 0;
+      SUBJECTS.forEach(s => {
+        const incoming = Array.isArray(map[s.id]) ? map[s.id].map(Number).filter(n => n > 0) : [];
+        let nextSet;
+        if (mode === "overwrite") {
+          nextSet = new Set(incoming);
+        } else {
+          nextSet = readMasteredSet(s.storageKey);
+          incoming.forEach(id => nextSet.add(id));
+        }
+        totalImported += incoming.length;
+        try {
+          localStorage.setItem(s.storageKey, JSON.stringify([...nextSet]));
+        } catch (e) {}
+      });
+
+      // Refresh current view immediately
+      if (activeSubject) {
+        masteredIds = readMasteredSet(activeSubject.storageKey);
+        updateMasteryDisplays();
+        if (currentTab === "mistakes") renderMistakes();
+      } else {
+        renderHub(false);
+      }
+      renderSyncModalSummary();
+      showToast(mode === "overwrite" ? "已覆蓋並同步完成！" : `已成功合併進度（共匯入 ${totalImported} 筆紀錄）`);
+    }
+
+    function renderSyncModalSummary() {
+      const summaryEl = document.getElementById("syncLocalSummary");
+      summaryEl.innerHTML = SUBJECTS.map(s => {
+        const c = readMasteredSet(s.storageKey).size;
+        return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">${s.shortName || s.name}：<strong class="text-emerald-700">${c}</strong> / ${s.questionCount}</span>`;
+      }).join("");
+
+      const baseUrl = window.location.href.split("#")[0];
+      document.getElementById("syncLinkOutput").value = `${baseUrl}#sync=${encodeSyncCode()}`;
+    }
+
+    function openSyncModal(incomingMap = null) {
+      renderSyncModalSummary();
+      const banner = document.getElementById("incomingSyncBanner");
+      if (incomingMap) {
+        pendingIncomingMap = incomingMap;
+        const desc = SUBJECTS.map(s => {
+          const cnt = (incomingMap[s.id] || []).length;
+          return `${s.shortName || s.name} ${cnt} 題`;
+        }).join("、");
+        document.getElementById("incomingSyncSummary").textContent =
+          `此同步連結包含精熟紀錄：${desc}。請選擇要「合併」到目前裝置，或是「覆蓋」本機紀錄：`;
+        banner.classList.remove("hidden");
+      } else {
+        pendingIncomingMap = null;
+        banner.classList.add("hidden");
+      }
+      document.getElementById("syncModal").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeSyncModal() {
+      document.getElementById("syncModal").classList.add("hidden");
+      pendingIncomingMap = null;
+      document.getElementById("incomingSyncBanner").classList.add("hidden");
+    }
+
+    document.getElementById("openSyncBtn").addEventListener("click", () => openSyncModal(null));
+    document.getElementById("closeSyncModalBtn").addEventListener("click", closeSyncModal);
+    document.getElementById("syncModal").addEventListener("click", e => {
+      if (e.target.id === "syncModal") closeSyncModal();
+    });
+
+    document.getElementById("copySyncLinkBtn").addEventListener("click", async () => {
+      const input = document.getElementById("syncLinkOutput");
+      try {
+        await navigator.clipboard.writeText(input.value);
+        showToast("已複製同步連結！可直接傳到 LINE 給自己");
+      } catch (e) {
+        input.select();
+        document.execCommand("copy");
+        showToast("已複製同步連結！");
+      }
+    });
+
+    document.getElementById("incomingMergeBtn").addEventListener("click", () => {
+      if (pendingIncomingMap) applyImportedProgress(pendingIncomingMap, "merge");
+      closeSyncModal();
+    });
+    document.getElementById("incomingOverwriteBtn").addEventListener("click", () => {
+      if (pendingIncomingMap) applyImportedProgress(pendingIncomingMap, "overwrite");
+      closeSyncModal();
+    });
+
+    document.getElementById("importMergeBtn").addEventListener("click", () => {
+      try {
+        const map = decodeSyncInput(document.getElementById("syncCodeInput").value);
+        applyImportedProgress(map, "merge");
+        document.getElementById("syncCodeInput").value = "";
+      } catch (err) {
+        showToast("匯入失敗：" + err.message);
+      }
+    });
+    document.getElementById("importOverwriteBtn").addEventListener("click", () => {
+      try {
+        const map = decodeSyncInput(document.getElementById("syncCodeInput").value);
+        applyImportedProgress(map, "overwrite");
+        document.getElementById("syncCodeInput").value = "";
+      } catch (err) {
+        showToast("匯入失敗：" + err.message);
+      }
+    });
+
+    document.getElementById("downloadBackupBtn").addEventListener("click", () => {
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        subjects: collectAllProgress()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `jimmy-review-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("已下載 JSON 備份檔");
+    });
+
+    document.getElementById("uploadBackupInput").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const map = decodeSyncInput(String(reader.result || ""));
+          applyImportedProgress(map, "merge");
+        } catch (err) {
+          showToast("讀取備份檔失敗：" + err.message);
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
     // Initial Route
     const initialSubject = getUrlSubjectId();
     if (initialSubject && SUBJECTS.some(s => s.id === initialSubject)) {
       openSubject(initialSubject, false);
     } else {
       renderHub(false);
+    }
+
+    // Check if opened with #sync=... link
+    if (window.location.hash && window.location.hash.startsWith("#sync=")) {
+      try {
+        const incoming = decodeSyncInput(window.location.hash);
+        // Clean hash from address bar so refresh won't re-prompt
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        openSyncModal(incoming);
+      } catch (err) {
+        showToast("同步連結格式無效：" + err.message);
+      }
     }
   });
 })();

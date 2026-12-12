@@ -104,7 +104,7 @@
         </button>
       </nav>
 
-      <!-- Right: Subject Switcher / Mastery Pill / Mobile Menu -->
+      <!-- Right: Subject Switcher / Mastery Pill / Sync / Mobile Menu -->
       <div class="flex items-center gap-2 shrink-0">
         <select id="headerSubjectSelect" class="hidden text-xs font-semibold rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-slate-700 focus-ring-accent" aria-label="快速切換科目"></select>
 
@@ -112,6 +112,11 @@
           <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
           <span>已精熟 <span id="headerMasteredCount">0</span>/<span id="headerTotalCount">0</span></span>
         </div>
+
+        <button id="openSyncBtn" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5" title="跨裝置同步與備份精熟進度">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">同步 / 備份</span>
+        </button>
 
         <button id="mobileMenuBtn" class="hidden md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="開啟選單">
           <i data-lucide="menu" class="w-5 h-5"></i>
@@ -469,6 +474,85 @@
     </div>
 
   </main>
+
+  <!-- ==================== SYNC & BACKUP MODAL ==================== -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-xl border border-slate-200 p-5 sm:p-6 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="refresh-cw" class="w-5 h-5 text-accent"></i>跨裝置進度同步與備份
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">無需帳號，一鍵產生同步連結（傳到 LINE 給自己）或下載備份檔即可換機接續複習。</p>
+        </div>
+        <button id="closeSyncModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="關閉">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Current Progress Summary -->
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
+        <div class="text-xs font-bold text-slate-600">目前這台裝置的精熟進度</div>
+        <div id="syncLocalSummary" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Incoming Link Confirmation Banner (only shown when opened via #sync=...) -->
+      <div id="incomingSyncBanner" class="hidden rounded-xl bg-amber-50 border-2 border-amber-300 p-4 space-y-3">
+        <div class="flex items-center gap-2 text-amber-900 font-bold text-sm">
+          <i data-lucide="download-cloud" class="w-4 h-4"></i>偵測到同步連結的進度！
+        </div>
+        <p id="incomingSyncSummary" class="text-xs text-amber-800 leading-relaxed"></p>
+        <div class="flex flex-wrap gap-2">
+          <button id="incomingMergeBtn" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+            合併進度（推薦，不遺失本機紀錄）
+          </button>
+          <button id="incomingOverwriteBtn" class="py-2 px-3 rounded-xl border border-amber-400 bg-white hover:bg-amber-100 text-amber-900 text-xs font-semibold transition">
+            覆蓋本機
+          </button>
+        </div>
+      </div>
+
+      <!-- Export: Copy Sync Link -->
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-slate-700">1. 傳送到其他裝置（複製同步連結）</label>
+        <div class="flex gap-2">
+          <input id="syncLinkOutput" type="text" readonly class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-600 font-mono truncate" />
+          <button id="copySyncLinkBtn" class="px-4 py-2 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs font-semibold transition shrink-0 flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>複製連結
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-400">把這串連結傳到 LINE / Email，在手機或新電腦點開就能直接匯入所有科目的精熟紀錄。</p>
+      </div>
+
+      <!-- Import: Paste Sync Link or Code -->
+      <div class="space-y-2 pt-3 border-t border-slate-100">
+        <label for="syncCodeInput" class="block text-xs font-bold text-slate-700">2. 貼上同步連結或同步碼還原</label>
+        <textarea id="syncCodeInput" rows="2" placeholder="貼上從其他裝置複製的同步連結或同步碼..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono focus-ring-accent"></textarea>
+        <div class="flex gap-2">
+          <button id="importMergeBtn" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+            合併匯入（推薦）
+          </button>
+          <button id="importOverwriteBtn" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+            覆蓋本機
+          </button>
+        </div>
+      </div>
+
+      <!-- File Backup / Restore -->
+      <div class="space-y-2 pt-3 border-t border-slate-100">
+        <div class="text-xs font-bold text-slate-700">3. 檔案備份（JSON）</div>
+        <div class="flex flex-wrap gap-2">
+          <button id="downloadBackupBtn" class="flex-1 py-2 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>下載 JSON 備份檔
+          </button>
+          <label class="flex-1 py-2 px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>從 JSON 檔還原（合併）
+            <input id="uploadBackupInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
