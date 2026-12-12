@@ -1,7 +1,5 @@
 // ==================== 科目註冊表 ====================
-// 未來要新增其他科目（如生物、理化）時：
-// 1. 複製 data/_template.js 為 data/<科目id>.js 並填入錯題資料
-// 2. 在下方 SUBJECTS 陣列中新增一筆設定即可！
+// 全七科完整收錄：歷史、公民、地理、國文、數學、生物、理化
 
 window.SUBJECTS = [
   {
@@ -73,5 +71,33 @@ window.SUBJECTS = [
     storageKey: "jh_math_mastered_v1",
     questionCount: 68,
     dataFile: "data/math.js"
+  },
+  {
+    id: "biology",
+    name: "國中生物",
+    shortName: "生物",
+    title: "國中生物錯題複習站",
+    description: "完整收錄講義與自然模擬卷共 151 道實戰錯題，涵蓋細胞、光合運輸、神經恆定、生殖遺傳與演化分類 8 大單元，附 12 組速記卡與 3 張總表。",
+    updatedAt: "2026-12-12",
+    icon: "dna",
+    accent: "#15803d",
+    accentHover: "#166534",
+    storageKey: "jh_biology_mastered_v1",
+    questionCount: 151,
+    dataFile: "data/biology.js"
+  },
+  {
+    id: "science",
+    name: "國中理化",
+    shortName: "理化",
+    title: "國中理化錯題複習站",
+    description: "完整收錄講義與自然模擬卷共 108 道實戰錯題，涵蓋測量密度、波動光學、熱學、化學反應與力學浮力 8 大單元，附 12 組速記卡與 3 張公式總表。",
+    updatedAt: "2026-12-12",
+    icon: "atom",
+    accent: "#6d28d9",
+    accentHover: "#5b21b6",
+    storageKey: "jh_science_mastered_v1",
+    questionCount: 108,
+    dataFile: "data/science.js"
   }
 ];
