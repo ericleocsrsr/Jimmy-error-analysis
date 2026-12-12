@@ -9,13 +9,13 @@ window.SUBJECTS = [
     name: "國中歷史",
     shortName: "歷史",
     title: "國中歷史錯題複習站",
-    description: "完整收錄第 1～4 冊講義與模擬考卷共 103 道實戰錯題，涵蓋臺灣史、中國史與當代東亞 10 大單元，附 16 組速記卡與 4 張總表。",
+    description: "完整收錄第 1～4 冊講義與模擬考卷共 147 道實戰錯題，涵蓋臺灣史、中國史與當代東亞 10 大單元，附 16 組速記卡與 4 張總表。",
     updatedAt: "2026-12-12",
     icon: "landmark",
     accent: "#1e3a5f",
     accentHover: "#162d4a",
     storageKey: "jh_history_mastered_v1",
-    questionCount: 103,
+    questionCount: 147,
     dataFile: "data/history.js"
   },
   {
