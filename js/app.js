@@ -9,6 +9,7 @@
   let FLASHCARDS = [];
   let priorityUnits = [];
   let masteredIds = new Set();
+  let missedIds = new Set();
 
   // UI State
   let currentTab = "dashboard";
@@ -27,6 +28,10 @@
   let reasonChartInst = null;
 
   // ==================== STORAGE HELPERS ====================
+  function missedKey(storageKey) {
+    return storageKey + "_missed";
+  }
+
   function readMasteredSet(storageKey) {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
@@ -35,10 +40,21 @@
     return new Set();
   }
 
+  function readMissedSet(storageKey) {
+    return readMasteredSet(missedKey(storageKey));
+  }
+
   function saveMastered() {
     if (!activeSubject) return;
     try {
       localStorage.setItem(activeSubject.storageKey, JSON.stringify([...masteredIds]));
+    } catch (e) {}
+  }
+
+  function saveMissed() {
+    if (!activeSubject) return;
+    try {
+      localStorage.setItem(missedKey(activeSubject.storageKey), JSON.stringify([...missedIds]));
     } catch (e) {}
   }
 
@@ -138,11 +154,15 @@
 
     const cardsHtml = SUBJECTS.map(s => {
       const mSet = readMasteredSet(s.storageKey);
+      const missSet = readMissedSet(s.storageKey);
       const count = s.questionCount || 0;
       const mastered = Math.min(mSet.size, count);
       const pct = count > 0 ? Math.round((mastered / count) * 100) : 0;
       totalMistakes += count;
       totalMastered += mastered;
+      const missedBadge = missSet.size > 0
+        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">未一次答對 ${missSet.size} 題</span>`
+        : "";
 
       return `
         <article data-open-subject="${s.id}" class="group cursor-pointer bg-white rounded-2xl border border-slate-200 hover:border-slate-300 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between">
@@ -177,9 +197,12 @@
               </div>
             </div>
 
-            <div class="pt-1 flex items-center justify-between text-xs font-semibold" style="color: ${s.accent || "#1e3a5f"}">
-              <span>進入弱點分析與重考特訓</span>
-              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            <div class="pt-1 flex items-center justify-between gap-2 text-xs font-semibold" style="color: ${s.accent || "#1e3a5f"}">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span>進入弱點分析與重考特訓</span>
+                ${missedBadge}
+              </div>
+              <i data-lucide="arrow-right" class="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform"></i>
             </div>
           </div>
         </article>`;
@@ -218,6 +241,7 @@
       MISTAKES = data.mistakes || [];
       FLASHCARDS = data.flashcards || [];
       masteredIds = readMasteredSet(data.storageKey);
+      missedIds = readMissedSet(data.storageKey);
       fcIndex = 0;
 
       // Apply subject theme & header
@@ -398,7 +422,16 @@
     const sortedUnits = Object.entries(unitCounts).sort((a, b) => b[1] - a[1]);
     const uLabels = sortedUnits.map(x => x[0]);
     const uValues = sortedUnits.map(x => x[1]);
-    const uColors = uValues.map(v => v >= 5 ? "#dc2626" : v >= 3 ? "#d97706" : "#3b82f6");
+    const maxVal = uValues.length > 0 ? Math.max(...uValues) : 0;
+    const redCut = Math.max(5, Math.ceil(maxVal * 0.7));
+    let amberCut = Math.max(3, Math.ceil(maxVal * 0.4));
+    if (amberCut >= redCut) amberCut = Math.max(2, redCut - 1);
+    const uColors = uValues.map(v => v >= redCut ? "#dc2626" : v >= amberCut ? "#d97706" : "#3b82f6");
+
+    const legendEl = document.getElementById("unitChartLegend");
+    if (legendEl) {
+      legendEl.textContent = `紅燈 ≥${redCut} 題需優先搶救 · 黃燈 ${amberCut}–${redCut - 1} 題加強鞏固 · 藍燈 ≤${amberCut - 1} 題考前瀏覽`;
+    }
 
     if (unitChartInst) unitChartInst.destroy();
     const ctxU = document.getElementById("unitChart").getContext("2d");
@@ -517,6 +550,7 @@
     const quizScope = document.getElementById("quizScope");
     quizScope.innerHTML = `
       <option value="UNMASTERED">僅考尚未精熟的錯題</option>
+      <option value="MISSED">🔥 未一次答對（曾重考答錯，共 ${missedIds.size} 題）</option>
       <option value="PRIORITY">前三名重災章節（共 ${priorityCount} 題）</option>
       <option value="ALL">全部 ${MISTAKES.length} 道錯題</option>`;
     units.forEach(u => {
@@ -526,6 +560,13 @@
       opt.textContent = `單獨練習：${u}（${count} 題）`;
       quizScope.appendChild(opt);
     });
+  }
+
+  function updateQuizScopeMissedLabel() {
+    const opt = document.querySelector('#quizScope option[value="MISSED"]');
+    if (opt) {
+      opt.textContent = `🔥 未一次答對（曾重考答錯，共 ${missedIds.size} 題）`;
+    }
   }
 
   // ==================== MISTAKE BANK RENDER ====================
@@ -539,8 +580,10 @@
       if (unitVal !== "ALL" && m.unit !== unitVal) return false;
       if (reasonVal !== "ALL" && m.reason !== reasonVal) return false;
       const isM = masteredIds.has(m.id);
+      const isMissed = missedIds.has(m.id);
       if (statusVal === "MASTERED" && !isM) return false;
       if (statusVal === "UNMASTERED" && isM) return false;
+      if (statusVal === "MISSED" && !isMissed) return false;
       if (query) {
         const hay = (m.question + m.explanation + m.hook + m.unit + m.source + Object.values(m.options).join(" ")).toLowerCase();
         if (!hay.includes(query)) return false;
@@ -562,6 +605,7 @@
 
     container.innerHTML = filtered.map(m => {
       const isMastered = masteredIds.has(m.id);
+      const isMissed = missedIds.has(m.id);
       const optKeys = Object.keys(m.options);
       const optsHtml = optKeys.map(k => {
         let cls = "border-slate-200 bg-slate-50/70 text-slate-700";
@@ -592,6 +636,7 @@
               <span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-accent text-white">#${m.id}</span>
               <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">${m.unit}</span>
               <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">${m.reason}</span>
+              ${isMissed ? `<button data-clear-missed="${m.id}" title="點擊清除「未一次答對」標記" class="text-xs font-semibold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">⚠ 未一次答對 ×</button>` : ""}
               <span class="text-xs text-slate-400">${m.source}</span>
             </div>
             <button data-toggle-master="${m.id}" class="px-3 py-1 rounded-full text-xs font-semibold border transition flex items-center gap-1 ${isMastered ? "bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700" : "bg-white text-slate-600 border-slate-300 hover:bg-slate-50"}">
@@ -632,6 +677,12 @@
         if (pool.length === 0) {
           showToast("太棒了！所有錯題都已精熟，改為全部題目測驗");
           pool = [...MISTAKES];
+        }
+      } else if (scope === "MISSED") {
+        pool = MISTAKES.filter(m => missedIds.has(m.id));
+        if (pool.length === 0) {
+          showToast("目前沒有「未一次答對」的題目，太厲害了！");
+          return;
         }
       } else if (scope === "PRIORITY") {
         pool = MISTAKES.filter(m => priorityUnits.includes(m.unit));
@@ -716,18 +767,23 @@
     const fbBox = document.getElementById("quizFeedbackBox");
     const fbTitle = document.getElementById("quizFeedbackTitle");
     fbBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+    document.getElementById("quizMarkMasteredBtn").classList.add("hidden");
     if (isCorrect) {
       fbBox.classList.add("bg-emerald-50", "border-emerald-200");
-      fbTitle.innerHTML = `<span class="text-emerald-700">✓ 答對了！觀念已經建立起來囉</span>`;
       if (!masteredIds.has(q.id)) {
-        const mBtn = document.getElementById("quizMarkMasteredBtn");
-        mBtn.classList.remove("hidden");
-        mBtn.textContent = "✓ 標記本題為已精熟";
-        mBtn.disabled = false;
+        masteredIds.add(q.id);
+        saveMastered();
+        updateMasteryDisplays();
+        fbTitle.innerHTML = `<span class="text-emerald-700">✓ 答對了！已自動標記本題為「已精熟」</span>`;
+      } else {
+        fbTitle.innerHTML = `<span class="text-emerald-700">✓ 答對了！觀念非常穩固（已精熟）</span>`;
       }
     } else {
+      missedIds.add(q.id);
+      saveMissed();
+      updateQuizScopeMissedLabel();
       fbBox.classList.add("bg-rose-50", "border-rose-200");
-      fbTitle.innerHTML = `<span class="text-rose-700">✗ 再記一次！正確答案是 (${q.correctAnswer})</span>`;
+      fbTitle.innerHTML = `<span class="text-rose-700">✗ 再記一次！正確答案是 (${q.correctAnswer})（已記錄至「未一次答對」清單）</span>`;
     }
 
     document.getElementById("quizFeedbackExplain").textContent = q.explanation;
@@ -918,6 +974,16 @@
         renderMistakes();
         return;
       }
+      const cBtn = e.target.closest("[data-clear-missed]");
+      if (cBtn) {
+        const id = parseInt(cBtn.dataset.clearMissed, 10);
+        missedIds.delete(id);
+        saveMissed();
+        updateQuizScopeMissedLabel();
+        renderMistakes();
+        showToast(`已清除 #${id} 的「未一次答對」標記`);
+        return;
+      }
       const rBtn = e.target.closest("[data-reveal-single]");
       if (rBtn) {
         const id = rBtn.dataset.revealSingle;
@@ -1017,11 +1083,23 @@
       return map;
     }
 
+    function collectAllMissed() {
+      const map = {};
+      SUBJECTS.forEach(s => {
+        const ids = [...readMissedSet(s.storageKey)].sort((a, b) => a - b);
+        if (ids.length > 0) map[s.id] = ids;
+      });
+      return map;
+    }
+
     function encodeSyncCode() {
       const parts = [];
       SUBJECTS.forEach(s => {
-        const b64 = idsToBitsetB64(readMasteredSet(s.storageKey));
-        if (b64) parts.push(`${s.id}:${b64}`);
+        const mB64 = idsToBitsetB64(readMasteredSet(s.storageKey));
+        const xB64 = idsToBitsetB64(readMissedSet(s.storageKey));
+        if (mB64 || xB64) {
+          parts.push(xB64 ? `${s.id}:${mB64}~${xB64}` : `${s.id}:${mB64}`);
+        }
       });
       return "v1." + parts.join(".");
     }
@@ -1030,11 +1108,14 @@
       const text = (rawText || "").trim();
       if (!text) throw new Error("請先貼上同步連結或同步碼");
 
-      // Support raw JSON backup text too
+      // Support raw JSON backup text too (v1 & v2 backward compatible)
       if (text.startsWith("{")) {
         const parsed = JSON.parse(text);
         if (parsed && parsed.subjects && typeof parsed.subjects === "object") {
-          return parsed.subjects;
+          return {
+            mastered: parsed.subjects,
+            missed: (parsed.missed && typeof parsed.missed === "object") ? parsed.missed : {}
+          };
         }
         throw new Error("JSON 備份格式不正確");
       }
@@ -1048,65 +1129,81 @@
 
       if (!code.startsWith("v1.")) throw new Error("無法辨識的同步碼格式");
       const body = code.slice(3);
-      const map = {};
-      if (!body) return map;
+      const mastered = {};
+      const missed = {};
+      if (!body) return { mastered, missed };
       body.split(".").forEach(seg => {
         const sep = seg.indexOf(":");
         if (sep === -1) return;
         const sid = seg.slice(0, sep);
-        const b64 = seg.slice(sep + 1);
-        map[sid] = bitsetB64ToIds(b64);
+        const rest = seg.slice(sep + 1);
+        const tilde = rest.indexOf("~");
+        if (tilde === -1) {
+          mastered[sid] = bitsetB64ToIds(rest);
+        } else {
+          mastered[sid] = bitsetB64ToIds(rest.slice(0, tilde));
+          missed[sid] = bitsetB64ToIds(rest.slice(tilde + 1));
+        }
       });
-      return map;
+      return { mastered, missed };
     }
 
-    function applyImportedProgress(map, mode) {
+    function applyImportedProgress(payload, mode) {
+      const masteredMap = (payload && payload.mastered) ? payload.mastered : (payload || {});
+      const missedMap = (payload && payload.missed) ? payload.missed : {};
       let totalImported = 0;
       SUBJECTS.forEach(s => {
-        const incoming = Array.isArray(map[s.id]) ? map[s.id].map(Number).filter(n => n > 0) : [];
-        let nextSet;
-        if (mode === "overwrite") {
-          nextSet = new Set(incoming);
-        } else {
-          nextSet = readMasteredSet(s.storageKey);
-          incoming.forEach(id => nextSet.add(id));
-        }
-        totalImported += incoming.length;
+        const inM = Array.isArray(masteredMap[s.id]) ? masteredMap[s.id].map(Number).filter(n => n > 0) : [];
+        const inX = Array.isArray(missedMap[s.id]) ? missedMap[s.id].map(Number).filter(n => n > 0) : [];
+
+        let nextM = mode === "overwrite" ? new Set(inM) : readMasteredSet(s.storageKey);
+        if (mode !== "overwrite") inM.forEach(id => nextM.add(id));
+
+        let nextX = mode === "overwrite" ? new Set(inX) : readMissedSet(s.storageKey);
+        if (mode !== "overwrite") inX.forEach(id => nextX.add(id));
+
+        totalImported += inM.length;
         try {
-          localStorage.setItem(s.storageKey, JSON.stringify([...nextSet]));
+          localStorage.setItem(s.storageKey, JSON.stringify([...nextM]));
+          localStorage.setItem(missedKey(s.storageKey), JSON.stringify([...nextX]));
         } catch (e) {}
       });
 
       // Refresh current view immediately
       if (activeSubject) {
         masteredIds = readMasteredSet(activeSubject.storageKey);
+        missedIds = readMissedSet(activeSubject.storageKey);
         updateMasteryDisplays();
+        updateQuizScopeMissedLabel();
         if (currentTab === "mistakes") renderMistakes();
       } else {
         renderHub(false);
       }
       renderSyncModalSummary();
-      showToast(mode === "overwrite" ? "已覆蓋並同步完成！" : `已成功合併進度（共匯入 ${totalImported} 筆紀錄）`);
+      showToast(mode === "overwrite" ? "已覆蓋並同步完成！" : `已成功合併進度（共匯入 ${totalImported} 筆精熟紀錄）`);
     }
 
     function renderSyncModalSummary() {
       const summaryEl = document.getElementById("syncLocalSummary");
       summaryEl.innerHTML = SUBJECTS.map(s => {
         const c = readMasteredSet(s.storageKey).size;
-        return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">${s.shortName || s.name}：<strong class="text-emerald-700">${c}</strong> / ${s.questionCount}</span>`;
+        const x = readMissedSet(s.storageKey).size;
+        const missText = x > 0 ? ` <span class="text-rose-600">(錯${x})</span>` : "";
+        return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">${s.shortName || s.name}：<strong class="text-emerald-700">${c}</strong>/${s.questionCount}${missText}</span>`;
       }).join("");
 
       const baseUrl = window.location.href.split("#")[0];
       document.getElementById("syncLinkOutput").value = `${baseUrl}#sync=${encodeSyncCode()}`;
     }
 
-    function openSyncModal(incomingMap = null) {
+    function openSyncModal(incomingPayload = null) {
       renderSyncModalSummary();
       const banner = document.getElementById("incomingSyncBanner");
-      if (incomingMap) {
-        pendingIncomingMap = incomingMap;
+      if (incomingPayload) {
+        pendingIncomingMap = incomingPayload;
+        const mMap = incomingPayload.mastered || incomingPayload;
         const desc = SUBJECTS.map(s => {
-          const cnt = (incomingMap[s.id] || []).length;
+          const cnt = (mMap[s.id] || []).length;
           return `${s.shortName || s.name} ${cnt} 題`;
         }).join("、");
         document.getElementById("incomingSyncSummary").textContent =
@@ -1174,9 +1271,10 @@
 
     document.getElementById("downloadBackupBtn").addEventListener("click", () => {
       const payload = {
-        version: 1,
+        version: 2,
         exportedAt: new Date().toISOString(),
-        subjects: collectAllProgress()
+        subjects: collectAllProgress(),
+        missed: collectAllMissed()
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);

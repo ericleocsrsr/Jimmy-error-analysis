@@ -236,7 +236,7 @@
             <div class="flex items-center justify-between mb-3">
               <div>
                 <h2 class="text-base font-bold text-slate-900">各單元錯題分布（點擊長條可直接篩選）</h2>
-                <p class="text-xs text-slate-500">紅燈 ≥5 題需優先搶救 · 黃燈 3–4 題加強鞏固 · 藍燈 1–2 題考前瀏覽</p>
+                <p id="unitChartLegend" class="text-xs text-slate-500">紅燈高危需優先搶救 · 黃燈加強鞏固 · 藍燈考前瀏覽</p>
               </div>
             </div>
             <div class="relative h-72">
@@ -294,6 +294,7 @@
                 <option value="ALL">全部狀態</option>
                 <option value="UNMASTERED">尚未精熟</option>
                 <option value="MASTERED">已精熟</option>
+                <option value="MISSED">曾重考答錯（未一次答對）</option>
               </select>
             </div>
             <div>
@@ -327,7 +328,7 @@
         <div id="quizSetupPanel" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
           <div>
             <h2 class="text-xl font-bold text-slate-900">錯題重考特訓</h2>
-            <p class="text-sm text-slate-500 mt-1">針對曾答錯的題目重新作答，答對可一鍵標記「已精熟」，徹底消滅盲點。</p>
+            <p class="text-sm text-slate-500 mt-1">答對即自動標記「已精熟」；答錯會自動加入「未一次答對」清單，方便考前重複加強！</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
