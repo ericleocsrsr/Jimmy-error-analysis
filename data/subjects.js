@@ -21,13 +21,13 @@ window.SUBJECTS = [
     name: "國中公民",
     shortName: "公民",
     title: "國中公民錯題複習站",
-    description: "完整收錄第 1～4 冊講義與模擬考卷共 113 道實戰錯題，涵蓋政治、法律、權利救濟與青少年法規 10 大單元，附 14 組速記卡與 4 張總表。",
+    description: "完整收錄第 1～4 冊講義與模擬考卷共 109 道實戰錯題，涵蓋政治、法律、權利救濟與青少年法規 10 大單元，附 14 組速記卡與 4 張總表。",
     updatedAt: "2026-12-12",
     icon: "scale",
     accent: "#b45309",
     accentHover: "#92400e",
     storageKey: "jh_civics_mastered_v1",
-    questionCount: 113,
+    questionCount: 109,
     dataFile: "data/civics.js"
   },
   {
@@ -35,13 +35,13 @@ window.SUBJECTS = [
     name: "國中地理",
     shortName: "地理",
     title: "國中地理錯題複習站",
-    description: "完整收錄第 1～4 冊講義與模擬考卷共 96 道實戰錯題，涵蓋臺灣、中國與世界地理 12 大單元，附 12 組速記卡與 3 張總表。",
+    description: "完整收錄第 1～4 冊講義與模擬考卷共 92 道實戰錯題，涵蓋臺灣、中國與世界地理 12 大單元，附 12 組速記卡與 3 張總表。",
     updatedAt: "2026-12-12",
     icon: "globe-2",
     accent: "#0f766e",
     accentHover: "#115e59",
     storageKey: "jh_geography_mastered_v1",
-    questionCount: 96,
+    questionCount: 92,
     dataFile: "data/geography.js"
   },
   {

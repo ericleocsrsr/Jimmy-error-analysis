@@ -5,7 +5,7 @@ window.SUBJECT_DATA.civics = {
   "shortName": "公民",
   "title": "國中公民錯題複習站",
   "updatedAt": "2026-12-12",
-  "subtitle": "2026-12-12 · 共收錄 113 道實戰錯題 · 涵蓋第1～4冊講義與考卷",
+  "subtitle": "2026-12-14 · 共收錄 109 道實戰錯題 · 涵蓋第1～4冊講義與考卷",
   "accent": "#b45309",
   "accentHover": "#92400e",
   "storageKey": "jh_civics_mastered_v1",
@@ -321,24 +321,6 @@ window.SUBJECT_DATA.civics = {
     },
     {
       "correctAnswer": "D",
-      "explanation": "正解為 (D)。第二段描述歐洲殖民者從非洲販賣黑奴至美國，以及美國制定「一滴血」規則與禁止不同族裔通婚等種族歧視與白人優越現象。此種認為特定種族天生優越、應支配弱勢族群的觀念，正是 19 世紀盛行的「社會達爾文主義」（將自然界「優勝劣敗、適者生存」套用於人類社會與種族階級，藉此合理化殖民侵略與黑奴制度）。(A) 孤立主義與 (B) 門羅主義皆為美國外交政策，(C) 法西斯主義為 20 世紀歐洲極權政體理念，皆與題幹敘述的殖民販奴及美國早期種族隔離脈絡不符。",
-      "hook": "歐洲殖民、黑奴制度與種族優越論＝「社會達爾文主義」（適者生存誤用於人類種族）。",
-      "options": {
-        "A": "孤立主義",
-        "B": "門羅主義",
-        "C": "法西斯主義",
-        "D": "社會達爾文主義"
-      },
-      "question": "【跨科整合題組：白人特權】文章第一段說明「白人特權」指白種人因膚色在教育、醫療、就業、法律等領域擁有與生俱來的優勢。第二段敘述：「白人特權」誕生以來爭議不斷。例如：當時歐洲殖民者從非洲販賣黑奴至美國，因此在美國制定「一滴血」規則，只要身體裡有一滴非洲人的血，就不能算白人。美國許多地方還禁止不同族裔間通婚，直到 1967 年「洛文訴維吉尼亞州」案，由美國最高法院宣判反異族通婚法違憲，成為美國法律史上最具里程碑意義的判決之一，更在 2015 年美國同性婚姻合法判決中被引用為判例。\n\n文中第二段敘述的社會狀況，最可能與下列哪一理論關係緊密？（連結 歷史—帝國主義與第一次世界大戰）",
-      "reason": "情境與圖表判讀",
-      "shortUnit": "單元1 公民與性別",
-      "source": "講義 p.23 跨科整合題組 · 第37題",
-      "unit": "單元1 公民身分、人性尊嚴與性別",
-      "userAnswer": "未標記（答錯）",
-      "id": 10
-    },
-    {
-      "correctAnswer": "D",
       "explanation": "1. 判讀喜帖身分：喜帖顯示吳新桂與阮月嬌的長女「吳雨喬」（新娘），與謝天祿與蘇小梅的長男「謝秉霖」（新郎）結婚。因此「謝天祿」是新郎的父親，「吳新桂」是新娘的父親，兩人俗稱「親家」。\n2. 依我國《民法》親屬規定，因婚姻成立的「姻親」僅限以下三類：(1) 血親的配偶、(2) 配偶的血親、(3) 配偶的血親的配偶（如連襟、妯娌）。\n3. 親家屬於「血親（子女）的配偶的血親（對方父母）」，不在《民法》姻親的三種範圍內。結婚後只有新郎或新娘「本人」會與配偶及配偶的親屬產生親屬關係，雙方父母（親家）彼此之間「沒有親屬關係」，故正確答案為 (D)。\n4. 誤選陷阱：誤選 (B) 血親不正確，因為謝天祿與吳新桂既無直系或旁系自然血緣關係，也沒有透過收養建立法定血親關係；同時也不符合 (A) 配偶或 (C) 姻親的法定定義。",
       "hook": "結婚只連新郎新娘本人與對方親屬，雙方父母（親家）屬「血親之配偶之血親」，依法無親屬關係！",
       "options": {
@@ -353,7 +335,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.27 觀念澄清題 · 第1題",
       "unit": "單元2 家庭、學校與部落",
       "userAnswer": "B",
-      "id": 11
+      "id": 10
     },
     {
       "correctAnswer": "C",
@@ -371,7 +353,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.32 會考隨堂做 · 第3題",
       "unit": "單元2 家庭、學校與部落",
       "userAnswer": "A",
-      "id": 12
+      "id": 11
     },
     {
       "correctAnswer": "A",
@@ -389,7 +371,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.34 觀念澄清題 · 第4題",
       "unit": "單元2 家庭、學校與部落",
       "userAnswer": "D",
-      "id": 13
+      "id": 12
     },
     {
       "correctAnswer": "A",
@@ -407,7 +389,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.39 跨冊時事素養 · 第1題",
       "unit": "單元2 家庭、學校與部落",
       "userAnswer": "C",
-      "id": 14
+      "id": 13
     },
     {
       "correctAnswer": "A",
@@ -425,7 +407,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.40 時事最前線 · 第6題",
       "unit": "單元2 家庭、學校與部落",
       "userAnswer": "B",
-      "id": 15
+      "id": 14
     },
     {
       "correctAnswer": "B",
@@ -443,7 +425,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.42 挑戰試題 · 第7題",
       "unit": "單元2 家庭、學校與部落",
       "userAnswer": "未標記（答錯）",
-      "id": 16
+      "id": 15
     },
     {
       "correctAnswer": "C",
@@ -461,7 +443,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.42 挑戰試題 · 第11題",
       "unit": "單元2 家庭、學校與部落",
       "userAnswer": "D",
-      "id": 17
+      "id": 16
     },
     {
       "correctAnswer": "A",
@@ -479,7 +461,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.42 挑戰試題 · 第12題",
       "unit": "單元2 家庭、學校與部落",
       "userAnswer": "C",
-      "id": 18
+      "id": 17
     },
     {
       "correctAnswer": "A",
@@ -497,7 +479,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.43 挑戰試題 · 第13題",
       "unit": "單元2 家庭、學校與部落",
       "userAnswer": "未標記（答錯）",
-      "id": 19
+      "id": 18
     },
     {
       "correctAnswer": "A",
@@ -515,25 +497,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.44 挑戰試題 · 第24題",
       "unit": "單元2 家庭、學校與部落",
       "userAnswer": "未標記（答錯）",
-      "id": 20
-    },
-    {
-      "correctAnswer": "A",
-      "explanation": "1. 題組文章指出，SNAP（補充營養援助計畫，俗稱食品券）起源於 1930 年代，當時美國政府為了處理「產量過剩」的農產品，將其轉化為糧食券發放給貧困家庭。\n2. 1929 年股市崩盤後，1930 年代全球陷入嚴重的「經濟大恐慌」，導致農產品價格暴跌且滯銷過剩，同時大量民眾失業貧困，美國羅斯福政府推動「新政」，制定糧食券等社會福利救濟制度以紓困，故正解為 (A)。\n3. 誤選解析：學生誤選 (D)「第二次世界大戰」，但二戰於 1939 年爆發（美國 1941 年參戰），並非 1930 年代初糧食補助制度創設的背景；(B) 美國獨立戰爭為 1775–1783 年；(C) 第一次世界大戰為 1914–1918 年。",
-      "hook": "1930 年代＋農產過剩＋糧食救濟社會福利＝美國「經濟大恐慌」新政措施！",
-      "options": {
-        "A": "經濟大恐慌",
-        "B": "美國獨立戰爭",
-        "C": "第一次世界大戰",
-        "D": "第二次世界大戰"
-      },
-      "question": "跨科整合題組（美國政府停擺，歷史連結）：文章指出，美國 SNAP（補充營養援助計畫，俗稱食品券、糧食券）起源於 1930 年代，當時政府為了處理「產量過剩」的農產品，將其轉化為糧食券發放給貧困家庭。文中的糧食補助制度最初應是因應哪一史事而推出？",
-      "reason": "情境與圖表判讀",
-      "shortUnit": "單元2 家庭學校部落",
-      "source": "講義 p.47 跨科整合題組 · 第39題",
-      "unit": "單元2 家庭、學校與部落",
-      "userAnswer": "D",
-      "id": 21
+      "id": 19
     },
     {
       "correctAnswer": "A",
@@ -551,7 +515,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.48 會考類題 A++ · 第4題",
       "unit": "單元2 家庭、學校與部落",
       "userAnswer": "A",
-      "id": 22
+      "id": 20
     },
     {
       "correctAnswer": "B",
@@ -569,7 +533,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.51 單元3 觀念澄清題 · 第③題",
       "unit": "單元3 文化、社會規範與結社",
       "userAnswer": "D",
-      "id": 23
+      "id": 21
     },
     {
       "correctAnswer": "C",
@@ -587,7 +551,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.58 觀念澄清題 · 第1題",
       "unit": "單元3 文化、社會規範與結社",
       "userAnswer": "A",
-      "id": 24
+      "id": 22
     },
     {
       "correctAnswer": "D",
@@ -605,7 +569,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.58 會考隨堂做（93①基測） · 第11題",
       "unit": "單元3 文化、社會規範與結社",
       "userAnswer": "B",
-      "id": 25
+      "id": 23
     },
     {
       "correctAnswer": "B",
@@ -623,7 +587,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.62 挑戰試題 · 第11題",
       "unit": "單元3 文化、社會規範與結社",
       "userAnswer": "C",
-      "id": 26
+      "id": 24
     },
     {
       "correctAnswer": "C",
@@ -641,7 +605,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.63 挑戰試題 · 第18題",
       "unit": "單元3 文化、社會規範與結社",
       "userAnswer": "B",
-      "id": 27
+      "id": 25
     },
     {
       "correctAnswer": "C",
@@ -659,25 +623,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.64 素養挑戰題 · 第22題",
       "unit": "單元3 文化、社會規範與結社",
       "userAnswer": "D",
-      "id": 28
-    },
-    {
-      "correctAnswer": "C",
-      "explanation": "正解為 (C)。題幹與文章已點明「人獸形玉玦」出土於臺灣「新石器時代」的臺東「卑南遺址」。新石器時代的關鍵特徵為磨製石器、已知農耕與製作陶器，因此最可能同時挖掘出用於農業收割的「農用石刀」。\n誤選分析：\n• (A) 煉鐵爐出現於較晚的「金屬器時代」（例如十三行文化），不屬於新石器時代。\n• (B) 學生誤選「新港文書」，這是 17 世紀荷蘭統治時期傳教士以羅馬拼音拼寫西拉雅語所留下的契約文書，屬於歷史時期文物，不會出現在史前新石器時代遺址。\n• (D) 銅質十字架為西方宗教傳入後的產物，屬金屬器與歷史時期遺物，非新石器時代遺址所有。",
-      "hook": "卑南遺址「人獸形玉玦」＝臺灣新石器時代 → 對應磨製石器「農用石刀」（新港文書屬荷治歷史時期）",
-      "options": {
-        "A": "煉鐵爐",
-        "B": "新港文書",
-        "C": "農用石刀",
-        "D": "銅質十字架"
-      },
-      "question": "閱讀《馬雅文明中的玉》一文提到：「臺灣的新石器時代遺址中就出土了大量玉器，多數採自花蓮豐田地區的臺灣玉。像臺東卑南遺址就挖掘出超過兩萬件玉製陪葬品與飾品，包含耳環、武器、工具等，造型多樣、工藝細膩，尤以『人獸形玉玦』被列為國寶。」請問上文所述的國寶「人獸形玉玦」出土時，最可能同時挖掘出下列何項遺物？（連結 歷史—史前臺灣與原住民文化）",
-      "reason": "情境與圖表判讀",
-      "shortUnit": "單元3 文化規範結社",
-      "source": "講義 p.66 跨科整合題組 · 第32題",
-      "unit": "單元3 文化、社會規範與結社",
-      "userAnswer": "B",
-      "id": 29
+      "id": 26
     },
     {
       "correctAnswer": "C",
@@ -695,7 +641,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.67 會考類題 A++ · 第1題",
       "unit": "單元3 文化、社會規範與結社",
       "userAnswer": "B",
-      "id": 30
+      "id": 27
     },
     {
       "correctAnswer": "B",
@@ -713,7 +659,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.78 會考隨堂做 · 第9題（102基測）",
       "unit": "單元4 公共意見與社會福利",
       "userAnswer": "A",
-      "id": 31
+      "id": 28
     },
     {
       "correctAnswer": "A",
@@ -731,7 +677,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.80 時事最前線（國高中生的上課時間）· 第5題",
       "unit": "單元4 公共意見與社會福利",
       "userAnswer": "B",
-      "id": 32
+      "id": 29
     },
     {
       "correctAnswer": "D",
@@ -749,7 +695,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.81 挑戰試題 A++ · 第6題",
       "unit": "單元4 公共意見與社會福利",
       "userAnswer": "未標記（答錯）",
-      "id": 33
+      "id": 30
     },
     {
       "correctAnswer": "D",
@@ -767,7 +713,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.83 挑戰試題 A++ · 第19題",
       "unit": "單元4 公共意見與社會福利",
       "userAnswer": "B",
-      "id": 34
+      "id": 31
     },
     {
       "correctAnswer": "C",
@@ -785,7 +731,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.86 生活情境題組（消防員休假問題）· 第33題",
       "unit": "單元4 公共意見與社會福利",
       "userAnswer": "B",
-      "id": 35
+      "id": 32
     },
     {
       "correctAnswer": "A",
@@ -803,7 +749,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.87 跨科整合題組（超高齡社會的因應）· 第39題",
       "unit": "單元4 公共意見與社會福利",
       "userAnswer": "D",
-      "id": 36
+      "id": 33
     },
     {
       "correctAnswer": "D",
@@ -821,7 +767,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.91 第一次會考模擬試題 · 第16題",
       "unit": "單元4 公共意見與社會福利",
       "userAnswer": "A",
-      "id": 37
+      "id": 34
     },
     {
       "correctAnswer": "D",
@@ -839,7 +785,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.92 第一次會考模擬試題 · 第21題",
       "unit": "單元4 公共意見與社會福利",
       "userAnswer": "B",
-      "id": 38
+      "id": 35
     },
     {
       "correctAnswer": "D",
@@ -857,7 +803,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.103 時事最前線 · 第7題",
       "unit": "單元5 國家、憲法與基本權利",
       "userAnswer": "B",
-      "id": 39
+      "id": 36
     },
     {
       "correctAnswer": "D",
@@ -875,7 +821,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.105 挑戰試題 · 第10題",
       "unit": "單元5 國家、憲法與基本權利",
       "userAnswer": "C",
-      "id": 40
+      "id": 37
     },
     {
       "correctAnswer": "D",
@@ -893,25 +839,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.107 素養挑戰題 · 第24題",
       "unit": "單元5 國家、憲法與基本權利",
       "userAnswer": "C",
-      "id": 41
-    },
-    {
-      "correctAnswer": "D",
-      "explanation": "本題為公民「民主與人權」結合歷史的跨科整合題。文中美國透過法案制裁緬甸軍政府的理由是「破壞民主和侵犯人權」。1989 年中國北京發生「六四天安門事件」，中國政府以武力鎮壓爭取民主改革的學生與民眾，嚴重侵犯人權，導致美國與西方國家對中國實施經濟制裁與武器禁運，與題幹所述理由相近，故選(D)。誤選(B)「大躍進運動」為中國 1958 年推動的經濟生產運動，並非因鎮壓民主運動而遭美國與西方聯合經濟制裁；(A)西安事變發生於 1936 年抗戰前夕；(C)文化大革命為 1966～1976 年中國內部的政治動亂。",
-      "hook": "破壞民主、侵犯人權遭西方制裁＝1989 年六四天安門事件",
-      "options": {
-        "A": "西安事變",
-        "B": "大躍進運動",
-        "C": "文化大革命",
-        "D": "六四天安門事件"
-      },
-      "question": "【跨科整合題組：緬甸軍政府政權】美國曾因緬甸軍政府「破壞民主和侵犯人權」而對緬甸實行經濟制裁。文末提及美國曾對緬甸實行經濟制裁，美國與西方國家也曾在哪一事件發生時，以相近理由對中國實施經濟制裁？",
-      "reason": "情境與圖表判讀",
-      "shortUnit": "單元5 國家與憲法",
-      "source": "講義 p.109 跨科整合題組 · 第35題",
-      "unit": "單元5 國家、憲法與基本權利",
-      "userAnswer": "B",
-      "id": 42
+      "id": 38
     },
     {
       "correctAnswer": "C",
@@ -929,7 +857,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.118 會考隨堂做 · 第6題（111會考）",
       "unit": "單元6 權力分立與中央政府",
       "userAnswer": "D",
-      "id": 43
+      "id": 39
     },
     {
       "correctAnswer": "B",
@@ -947,7 +875,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.121 挑戰試題 · 第4題",
       "unit": "單元6 權力分立與中央政府",
       "userAnswer": "C",
-      "id": 44
+      "id": 40
     },
     {
       "correctAnswer": "D",
@@ -965,7 +893,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.125 生活情境題組 · 第32題",
       "unit": "單元6 權力分立與中央政府",
       "userAnswer": "A",
-      "id": 45
+      "id": 41
     },
     {
       "correctAnswer": "D",
@@ -983,7 +911,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.136 會考隨堂做 · 第1題（112會考陸考）",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "B",
-      "id": 46
+      "id": 42
     },
     {
       "correctAnswer": "A",
@@ -1001,7 +929,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.140 挑戰試題A++ · 第2題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "B",
-      "id": 47
+      "id": 43
     },
     {
       "correctAnswer": "C",
@@ -1019,7 +947,7 @@ window.SUBJECT_DATA.civics = {
       "source": "複習講義 p.142 · 第16題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "D",
-      "id": 48
+      "id": 44
     },
     {
       "correctAnswer": "D",
@@ -1037,7 +965,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.146 會考類題 A++ · 第1題（改編 108-40）",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "B",
-      "id": 49
+      "id": 45
     },
     {
       "correctAnswer": "C",
@@ -1055,7 +983,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.150 會考隨堂做 · 第3題（112 會考參考）",
       "unit": "單元8 民法、刑法與行政法",
       "userAnswer": "D",
-      "id": 50
+      "id": 46
     },
     {
       "correctAnswer": "A",
@@ -1073,7 +1001,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.152 會考隨堂做 · 第4題（111 會考）",
       "unit": "單元8 民法、刑法與行政法",
       "userAnswer": "C",
-      "id": 51
+      "id": 47
     },
     {
       "correctAnswer": "B",
@@ -1091,7 +1019,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.152 會考隨堂做 · 第5題（110 會考補考）",
       "unit": "單元8 民法、刑法與行政法",
       "userAnswer": "D",
-      "id": 52
+      "id": 48
     },
     {
       "correctAnswer": "B",
@@ -1109,7 +1037,7 @@ window.SUBJECT_DATA.civics = {
       "source": "講義 p.164 會考類題A++ · 第2題（改編 111-32）",
       "unit": "單元8 民法、刑法與行政法",
       "userAnswer": "C",
-      "id": 53
+      "id": 49
     },
     {
       "correctAnswer": "C",
@@ -1127,7 +1055,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元9 · 第1題",
       "unit": "單元9 權利救濟",
       "userAnswer": "B",
-      "id": 54
+      "id": 50
     },
     {
       "correctAnswer": "A",
@@ -1145,7 +1073,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元9 · 第8題",
       "unit": "單元9 權利救濟",
       "userAnswer": "C",
-      "id": 55
+      "id": 51
     },
     {
       "correctAnswer": "C",
@@ -1163,7 +1091,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元9 · 第10題",
       "unit": "單元9 權利救濟",
       "userAnswer": "B",
-      "id": 56
+      "id": 52
     },
     {
       "correctAnswer": "B",
@@ -1181,7 +1109,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元9 · 第11題",
       "unit": "單元9 權利救濟",
       "userAnswer": "A",
-      "id": 57
+      "id": 53
     },
     {
       "correctAnswer": "A",
@@ -1199,7 +1127,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元9 · 第25題",
       "unit": "單元9 權利救濟",
       "userAnswer": "D",
-      "id": 58
+      "id": 54
     },
     {
       "correctAnswer": "A",
@@ -1217,7 +1145,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元9 · 第28題",
       "unit": "單元9 權利救濟",
       "userAnswer": "B",
-      "id": 59
+      "id": 55
     },
     {
       "correctAnswer": "A",
@@ -1235,7 +1163,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元10 · 第1題",
       "unit": "單元10 青少年法律",
       "userAnswer": "D",
-      "id": 60
+      "id": 56
     },
     {
       "correctAnswer": "D",
@@ -1253,7 +1181,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元10 · 第3題",
       "unit": "單元10 青少年法律",
       "userAnswer": "C",
-      "id": 61
+      "id": 57
     },
     {
       "correctAnswer": "C",
@@ -1271,7 +1199,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元10 · 第4題",
       "unit": "單元10 青少年法律",
       "userAnswer": "未標記（答錯）",
-      "id": 62
+      "id": 58
     },
     {
       "correctAnswer": "B",
@@ -1289,7 +1217,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元10 · 第10題",
       "unit": "單元10 青少年法律",
       "userAnswer": "D",
-      "id": 63
+      "id": 59
     },
     {
       "correctAnswer": "D",
@@ -1307,7 +1235,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元10 · 第12題",
       "unit": "單元10 青少年法律",
       "userAnswer": "A",
-      "id": 64
+      "id": 60
     },
     {
       "correctAnswer": "D",
@@ -1325,7 +1253,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元10 · 第18題",
       "unit": "單元10 青少年法律",
       "userAnswer": "C",
-      "id": 65
+      "id": 61
     },
     {
       "correctAnswer": "A",
@@ -1343,7 +1271,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元10 · 第21題",
       "unit": "單元10 青少年法律",
       "userAnswer": "D",
-      "id": 66
+      "id": 62
     },
     {
       "correctAnswer": "D",
@@ -1361,7 +1289,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元10 · 第22題",
       "unit": "單元10 青少年法律",
       "userAnswer": "A",
-      "id": 67
+      "id": 63
     },
     {
       "correctAnswer": "A",
@@ -1379,7 +1307,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元10 · 第24題",
       "unit": "單元10 青少年法律",
       "userAnswer": "C",
-      "id": 68
+      "id": 64
     },
     {
       "correctAnswer": "B",
@@ -1397,7 +1325,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元10 · 第26題",
       "unit": "單元10 青少年法律",
       "userAnswer": "C",
-      "id": 69
+      "id": 65
     },
     {
       "correctAnswer": "B",
@@ -1415,7 +1343,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元10 · 第28題",
       "unit": "單元10 青少年法律",
       "userAnswer": "D",
-      "id": 70
+      "id": 66
     },
     {
       "correctAnswer": "B",
@@ -1433,7 +1361,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第1題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "A",
-      "id": 71
+      "id": 67
     },
     {
       "correctAnswer": "A",
@@ -1451,7 +1379,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第6題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "D",
-      "id": 72
+      "id": 68
     },
     {
       "correctAnswer": "A",
@@ -1469,7 +1397,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第8題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "D",
-      "id": 73
+      "id": 69
     },
     {
       "correctAnswer": "B",
@@ -1487,7 +1415,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第9題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "C",
-      "id": 74
+      "id": 70
     },
     {
       "correctAnswer": "A",
@@ -1505,7 +1433,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第11題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "C",
-      "id": 75
+      "id": 71
     },
     {
       "correctAnswer": "A",
@@ -1523,7 +1451,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第12題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "C",
-      "id": 76
+      "id": 72
     },
     {
       "correctAnswer": "D",
@@ -1541,7 +1469,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第13題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "B",
-      "id": 77
+      "id": 73
     },
     {
       "correctAnswer": "B",
@@ -1559,7 +1487,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第14題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "D",
-      "id": 78
+      "id": 74
     },
     {
       "correctAnswer": "D",
@@ -1577,7 +1505,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第16題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "C",
-      "id": 79
+      "id": 75
     },
     {
       "correctAnswer": "C",
@@ -1595,7 +1523,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第19題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "A",
-      "id": 80
+      "id": 76
     },
     {
       "correctAnswer": "C",
@@ -1613,7 +1541,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第21題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "A",
-      "id": 81
+      "id": 77
     },
     {
       "correctAnswer": "A",
@@ -1631,7 +1559,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第22題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "B",
-      "id": 82
+      "id": 78
     },
     {
       "correctAnswer": "C",
@@ -1649,7 +1577,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第23題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "D",
-      "id": 83
+      "id": 79
     },
     {
       "correctAnswer": "A",
@@ -1667,7 +1595,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第24題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "B",
-      "id": 84
+      "id": 80
     },
     {
       "correctAnswer": "A",
@@ -1685,7 +1613,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第26題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "B",
-      "id": 85
+      "id": 81
     },
     {
       "correctAnswer": "B",
@@ -1703,7 +1631,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第28題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "D",
-      "id": 86
+      "id": 82
     },
     {
       "correctAnswer": "B",
@@ -1721,7 +1649,7 @@ window.SUBJECT_DATA.civics = {
       "source": "公民複習卷01 單元7 · 第29題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "D",
-      "id": 87
+      "id": 83
     },
     {
       "correctAnswer": "C",
@@ -1739,7 +1667,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分公民1-2 · 第22題（公民2-8）",
       "unit": "單元9 權利救濟",
       "userAnswer": "D",
-      "id": 88
+      "id": 84
     },
     {
       "correctAnswer": "B",
@@ -1757,7 +1685,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分公民1-2 · 第33題（公民2-10）",
       "unit": "單元9 權利救濟",
       "userAnswer": "未標記（答錯）",
-      "id": 89
+      "id": 85
     },
     {
       "correctAnswer": "B",
@@ -1775,7 +1703,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分公民1-2 · 第38題（公民2-12）",
       "unit": "單元6 權力分立與中央政府",
       "userAnswer": "未標記（答錯）",
-      "id": 90
+      "id": 86
     },
     {
       "correctAnswer": "C",
@@ -1793,7 +1721,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分公民1-2 · 第45題（公民2-14）",
       "unit": "單元10 青少年法律",
       "userAnswer": "D",
-      "id": 91
+      "id": 87
     },
     {
       "correctAnswer": "D",
@@ -1811,7 +1739,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分公民1-2 · 第47題（公民2-15）",
       "unit": "單元5 國家、憲法與基本權利",
       "userAnswer": "C",
-      "id": 92
+      "id": 88
     },
     {
       "correctAnswer": "B",
@@ -1829,7 +1757,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分公民1-2 · 第48題（公民2-15）",
       "unit": "單元10 青少年法律",
       "userAnswer": "B",
-      "id": 93
+      "id": 89
     },
     {
       "correctAnswer": "D",
@@ -1847,7 +1775,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分社會1-4（社會 3-10） · 第32題",
       "unit": "單元1 公民身分、人性尊嚴與性別",
       "userAnswer": "A",
-      "id": 94
+      "id": 90
     },
     {
       "correctAnswer": "C",
@@ -1865,7 +1793,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分社會1-4（社會 3-10） · 第33題",
       "unit": "單元1 公民身分、人性尊嚴與性別",
       "userAnswer": "B",
-      "id": 95
+      "id": 91
     },
     {
       "correctAnswer": "A",
@@ -1883,7 +1811,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分社會1-4（社會 4-6） · 第21題",
       "unit": "單元6 權力分立與中央政府",
       "userAnswer": "D",
-      "id": 96
+      "id": 92
     },
     {
       "correctAnswer": "D",
@@ -1901,7 +1829,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分社會1-4（社會 4-7） · 第22題",
       "unit": "單元6 權力分立與中央政府",
       "userAnswer": "未標記（答錯）",
-      "id": 97
+      "id": 93
     },
     {
       "correctAnswer": "A",
@@ -1919,7 +1847,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分社會1-4 (社會 4-9) · 第33題",
       "unit": "單元6 權力分立與中央政府",
       "userAnswer": "C",
-      "id": 98
+      "id": 94
     },
     {
       "correctAnswer": "D",
@@ -1937,7 +1865,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分社會1-4 (社會 4-10) · 第34題",
       "unit": "單元6 權力分立與中央政府",
       "userAnswer": "C",
-      "id": 99
+      "id": 95
     },
     {
       "correctAnswer": "D",
@@ -1955,7 +1883,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分社會1-4 (社會 4-12) · 第43題",
       "unit": "單元6 權力分立與中央政府",
       "userAnswer": "B",
-      "id": 100
+      "id": 96
     },
     {
       "correctAnswer": "D",
@@ -1973,7 +1901,7 @@ window.SUBJECT_DATA.civics = {
       "source": "追分社會1-4 (社會 4-14) · 第54題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "B",
-      "id": 101
+      "id": 97
     },
     {
       "correctAnswer": "D",
@@ -1991,7 +1919,7 @@ window.SUBJECT_DATA.civics = {
       "source": "文揚社會1-6 (113NA01-S) p.3 · 第13題",
       "unit": "單元1 公民身分、人性尊嚴與性別",
       "userAnswer": "A",
-      "id": 102
+      "id": 98
     },
     {
       "correctAnswer": "A",
@@ -2009,7 +1937,7 @@ window.SUBJECT_DATA.civics = {
       "source": "文揚社會1-6 (113NA01-S) p.7 · 第30題",
       "unit": "單元2 家庭、學校與部落",
       "userAnswer": "C",
-      "id": 103
+      "id": 99
     },
     {
       "correctAnswer": "C",
@@ -2027,7 +1955,7 @@ window.SUBJECT_DATA.civics = {
       "source": "文揚社會1-6（113NA02-S）p.7 · 第28題",
       "unit": "單元4 公共意見與社會福利",
       "userAnswer": "B",
-      "id": 104
+      "id": 100
     },
     {
       "correctAnswer": "D",
@@ -2045,7 +1973,7 @@ window.SUBJECT_DATA.civics = {
       "source": "文揚社會1-6（113NA02-S）p.7 · 第29題",
       "unit": "單元4 公共意見與社會福利",
       "userAnswer": "未標記（答錯）",
-      "id": 105
+      "id": 101
     },
     {
       "correctAnswer": "C",
@@ -2063,7 +1991,7 @@ window.SUBJECT_DATA.civics = {
       "source": "文揚社會1-6 第4頁 · 第13題",
       "unit": "單元6 權力分立與中央政府",
       "userAnswer": "B",
-      "id": 106
+      "id": 102
     },
     {
       "correctAnswer": "B",
@@ -2081,7 +2009,7 @@ window.SUBJECT_DATA.civics = {
       "source": "文揚社會1-6 第4頁 · 第14題",
       "unit": "單元6 權力分立與中央政府",
       "userAnswer": "未標記（答錯）",
-      "id": 107
+      "id": 103
     },
     {
       "correctAnswer": "A",
@@ -2099,7 +2027,7 @@ window.SUBJECT_DATA.civics = {
       "source": "文揚社會1-6 第4頁 · 第15題",
       "unit": "單元4 公共意見與社會福利",
       "userAnswer": "B",
-      "id": 108
+      "id": 104
     },
     {
       "correctAnswer": "B",
@@ -2117,7 +2045,7 @@ window.SUBJECT_DATA.civics = {
       "source": "文揚社會1-6 第10頁 · 第41題",
       "unit": "單元6 權力分立與中央政府",
       "userAnswer": "C",
-      "id": 109
+      "id": 105
     },
     {
       "correctAnswer": "A",
@@ -2135,7 +2063,7 @@ window.SUBJECT_DATA.civics = {
       "source": "文揚社會1-6 第11頁 · 第43題",
       "unit": "單元7 地方政府與政治參與",
       "userAnswer": "C",
-      "id": 110
+      "id": 106
     },
     {
       "correctAnswer": "C",
@@ -2153,7 +2081,7 @@ window.SUBJECT_DATA.civics = {
       "source": "文揚社會1-6 第11頁 · 第44題",
       "unit": "單元4 公共意見與社會福利",
       "userAnswer": "未標記（答錯）",
-      "id": 111
+      "id": 107
     },
     {
       "correctAnswer": "C",
@@ -2171,7 +2099,7 @@ window.SUBJECT_DATA.civics = {
       "source": "文揚社會1-6 (113NA06-S) p.11 · 第44題",
       "unit": "單元9 權利救濟",
       "userAnswer": "B",
-      "id": 112
+      "id": 108
     },
     {
       "correctAnswer": "D",
@@ -2189,7 +2117,7 @@ window.SUBJECT_DATA.civics = {
       "source": "文揚社會1-6 (113NA06-S) p.14 · 第52題",
       "unit": "單元8 民法、刑法與行政法",
       "userAnswer": "C",
-      "id": 113
+      "id": 109
     }
   ],
   "flashcards": [

@@ -5,7 +5,7 @@ window.SUBJECT_DATA.geography = {
   "shortName": "地理",
   "title": "國中地理錯題複習站",
   "updatedAt": "2026-12-12",
-  "subtitle": "2026-12-12 · 共收錄 96 道實戰錯題 · 涵蓋第1～4冊講義與考卷",
+  "subtitle": "2026-12-14 · 共收錄 92 道實戰錯題 · 涵蓋第1～4冊講義與考卷",
   "accent": "#0f766e",
   "accentHover": "#115e59",
   "storageKey": "jh_geography_mastered_v1",
@@ -398,42 +398,6 @@ window.SUBJECT_DATA.geography = {
       "id": 16
     },
     {
-      "correctAnswer": "A",
-      "explanation": "1. 鎖定時代關鍵詞：題幹明確指出最初移居大里杙的時期為清帝國「雍正、乾隆年間」（18 世紀）。\n2. 逐項檢核歷史脈絡：\n   - (A) 清領前期漢人移民渡臺開墾，不同祖籍（閩、粵或泉、漳）常因土地、水源或商業利益發生「分類械鬥」，符合雍正、乾隆年間生活經驗，故選 (A)。\n   - (B) 「洋行」是 1860 年清末開港通商後才設立，時間不符（雍正乾隆時期對大陸貿易為郊商）。\n   - (C) 縱貫線鐵路於「日治時期」（1908 年）全線通車，時間不符。\n   - (D) 專收臺人的臺中中學校成立於「日治時期」（1915 年），時間不符。誤選 (C) 是忽略題目問「最初移居」（雍正乾隆年間）而非後期的日治時期。",
-      "hook": "清代雍乾搶田水＝分類械鬥；洋行開港、縱貫線鐵路與臺中中學皆在更晚期！",
-      "options": {
-        "A": "不同祖籍的移民常為利益發生鬥毆",
-        "B": "生產的稻米經洋行販售至中國大陸",
-        "C": "搭乘縱貫線鐵路可抵達基隆與高雄",
-        "D": "勸兒子報考專收臺人的臺中中學校"
-      },
-      "question": "（「大里老街」題組摘要：『大里』古名為『大里杙』，雍正、乾隆年間，漢人移民沿著大肚溪進墾，溯大里溪而上定居於此；當時鹿港和北投庄竹筏會來貿易，後因河川淤積及日治時期基隆、高雄成主要港口而漸趨沒落。）文中最初移居大里杙的移民，最可能有下列何種生活經驗？",
-      "reason": "關鍵詞與因果誤判",
-      "shortUnit": "單元3 臺灣氣候水文",
-      "source": "地理第一冊2.pdf (p.64 第27題)",
-      "unit": "單元3 臺灣的氣候與水文",
-      "userAnswer": "C",
-      "id": 17
-    },
-    {
-      "correctAnswer": "A",
-      "explanation": "1. 應用國際貿易「比較利益法則」：一國或一地會專業生產並出口「機會成本較低」的商品。\n2. 判斷選項：\n   - 臺灣位於熱帶與副熱帶交界，氣候適合甘蔗生長，生產蔗糖的「機會成本較日本低」，因此大量出口糖至日本，故 (A) 正確、(B) 錯誤。\n   - (C) 商品「出口」會帶來「貿易收入（外匯收入）」，而非貿易支出。\n   - (D) 日治時期製糖會社採「區域收購制度」壓低收購價格，臺灣蔗農利潤微薄（俗諺「第一戇，種甘蔗予會社磅」），並無高額利潤。誤選 (B) 是將進口國誤認為具有生產比較利益的一方。",
-      "hook": "出口代表機會成本較低、有比較利益，還能賺進貿易收入！",
-      "options": {
-        "A": "臺灣生產糖的機會成本較日本低",
-        "B": "日本在發展糖業上，較具有優勢",
-        "C": "臺灣出口糖到日本，產生貿易支出",
-        "D": "臺灣蔗農在此生產中，有高額利潤"
-      },
-      "question": "（「大里老街」題組延伸）日治時期，臺灣糖業主要出口對象是日本。根據上述，下列何者正確？",
-      "reason": "關鍵詞與因果誤判",
-      "shortUnit": "單元3 臺灣氣候水文",
-      "source": "地理第一冊2.pdf (p.64 第28題)",
-      "unit": "單元3 臺灣的氣候與水文",
-      "userAnswer": "B",
-      "id": 18
-    },
-    {
       "correctAnswer": "B",
       "explanation": "1. 找出題幹關鍵詞：「透過社會增加的方向」與「提高國民人數」。\n2. 區分人口成長因素：\n   - 「自然增加」＝出生－死亡，(D)「增加公立幼兒托育中心」屬於提高出生率（自然增加），與題幹要求的「社會增加」不符。\n   - (C)「推動老人長期照護政策」是因應高齡化社會的福利措施，無法直接增加人口或國民人數。\n3. 區分「移入」是否能增加「國民人數」：\n   - (A)「提高外籍移工僱用人數」雖屬國際移入，但外籍移工多為短期居留工作（暫時性國際遷移），並未取得本國國籍，因此不會增加「國民」人數（本題最常見誤選陷阱）。\n   - (B)「鼓勵各國人才歸化入籍」屬於透過跨國移入並取得國籍的「社會增加」，能實質提高國民人數，最符合該學者的對策方向。",
       "hook": "社會增加看移入，歸化入籍才算國民，外籍移工只是暫時居留！",
@@ -449,7 +413,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊1.pdf（區塊 p01-04.pdf，112會考）",
       "unit": "單元4 臺灣的人口與多元文化",
       "userAnswer": "A",
-      "id": 19
+      "id": 17
     },
     {
       "correctAnswer": "C",
@@ -467,7 +431,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊1.pdf（區塊 p01-04.pdf，109會考補考）",
       "unit": "單元4 臺灣的人口與多元文化",
       "userAnswer": "D",
-      "id": 20
+      "id": 18
     },
     {
       "correctAnswer": "A",
@@ -485,7 +449,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊1.pdf (p.78 挑戰試題A++ 第3題)",
       "unit": "單元4 臺灣的人口與多元文化",
       "userAnswer": "B",
-      "id": 21
+      "id": 19
     },
     {
       "correctAnswer": "D",
@@ -503,7 +467,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊1.pdf (p.78 挑戰試題A++ 第5題)",
       "unit": "單元4 臺灣的人口與多元文化",
       "userAnswer": "B",
-      "id": 22
+      "id": 20
     },
     {
       "correctAnswer": "A",
@@ -521,7 +485,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊1.pdf (p.79 素養挑戰題 第10題)",
       "unit": "單元4 臺灣的人口與多元文化",
       "userAnswer": "B",
-      "id": 23
+      "id": 21
     },
     {
       "correctAnswer": "B",
@@ -539,7 +503,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊1.pdf (p.79 素養挑戰題 第13題)",
       "unit": "單元4 臺灣的人口與多元文化",
       "userAnswer": "A",
-      "id": 24
+      "id": 22
     },
     {
       "correctAnswer": "B",
@@ -557,7 +521,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊1.pdf (p.81 會考類題A++ 第1題)",
       "unit": "單元4 臺灣的人口與多元文化",
       "userAnswer": "D",
-      "id": 25
+      "id": 23
     },
     {
       "correctAnswer": "B",
@@ -575,7 +539,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊1.pdf (p.81 會考類題A++ 第3題)",
       "unit": "單元4 臺灣的人口與多元文化",
       "userAnswer": "C",
-      "id": 26
+      "id": 24
     },
     {
       "correctAnswer": "B",
@@ -593,7 +557,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊1.pdf (p.91 第2題)",
       "unit": "單元5 臺灣的產業與經濟",
       "userAnswer": "C",
-      "id": 27
+      "id": 25
     },
     {
       "correctAnswer": "D",
@@ -611,7 +575,25 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊1.pdf (p.95 第14題)",
       "unit": "單元5 臺灣的產業與經濟",
       "userAnswer": "B",
-      "id": 28
+      "id": 26
+    },
+    {
+      "id": 27,
+      "unit": "單元5 臺灣的產業與經濟",
+      "shortUnit": "單元5 臺灣產業經濟",
+      "source": "地理第二冊1.pdf (p.96 第16題)",
+      "reason": "氣候與地形概念混淆",
+      "question": "【生活應用題組：智慧養殖漁業】雲林縣為臺灣的農業大縣之一，但若以傳統農業的角度，其利潤難以支撐年輕人養家餬口，更難吸引更多年輕人投入。於是縣政府透過智慧城市的項目，幫農漁業轉型，「雲林口湖智慧養殖漁業」為其中一個成功的案例，也為永續循環、科技養殖與地方創生建立典範。其五大特色包含：\n① 全天監控，漁獲量穩定：減少傳統養殖方式七成損失，每三個月可收成一次，年產量提高 42 倍。\n② 利用空間，漁電共生：在魚池上方架設太陽能板，結合綠能管理，一天可生產 4000 度電，打造零碳漁業。\n③ 節省水資源：使用淨水和回收系統，讓每池減少 93% 用水量，避免超抽地下水。\n④ 降低漁民工作負擔：漁民不必 24 小時住在魚塭旁，透過手機、遠端遙控系統，即可點擊魚池養殖現況。\n⑤ 接軌國際：符合國際環保趨勢，拓展外銷通路，2023 年銷往美國通路。\n\n16. 文中的「利用空間、漁電共生」（在魚池上方架設太陽能板發電），是因此地區（雲林口湖）擁有下列何種條件？",
+      "options": {
+        "A": "全年有雨",
+        "B": "夏雨冬乾",
+        "C": "板塊交界",
+        "D": "地狹人稠"
+      },
+      "userAnswer": "C",
+      "correctAnswer": "B",
+      "explanation": "雲林口湖位於臺灣中南部沿海，氣候特徵為「夏雨冬乾」，冬季與乾季晴朗少雨、日照時數長，非常適合在魚塭上方架設太陽能光電板發展「漁電共生」。(A)全年有雨不利太陽能發電；(C)板塊交界與地熱相關；(D)非太陽能發電主因。",
+      "hook": "太陽能光電（漁電共生）看日照：中南部「夏雨冬乾」、日照充足最合適！"
     },
     {
       "correctAnswer": "D",
@@ -623,13 +605,13 @@ window.SUBJECT_DATA.geography = {
         "C": "水庫淤積",
         "D": "地層下陷"
       },
-      "question": "【生活應用題組：智慧養殖漁業】雲林縣政府推動「雲林口湖智慧養殖漁業」，在魚池導入淨水和回收系統，讓每池減少 93% 用水量，避免超抽地下水；同時結合太陽能「漁電共生」、手機遠端監控與全天監控系統，降低漁民負擔並提升產量。若因智慧養殖漁業而達到減少用水量，可以預防下列何種災害？",
+      "question": "【生活應用題組：智慧養殖漁業】雲林縣為臺灣的農業大縣之一，但若以傳統農業的角度，其利潤難以支撐年輕人養家餬口，更難吸引更多年輕人投入。於是縣政府透過智慧城市的項目，幫農漁業轉型，「雲林口湖智慧養殖漁業」為其中一個成功的案例，也為永續循環、科技養殖與地方創生建立典範。其五大特色包含：\n① 全天監控，漁獲量穩定：減少傳統養殖方式七成損失，每三個月可收成一次，年產量提高 42 倍。\n② 利用空間，漁電共生：在魚池上方架設太陽能板，結合綠能管理，一天可生產 4000 度電，打造零碳漁業。\n③ 節省水資源：使用淨水和回收系統，讓每池減少 93% 用水量，避免超抽地下水。\n④ 降低漁民工作負擔：漁民不必 24 小時住在魚塭旁，透過手機、遠端遙控系統，即可點擊魚池養殖現況。\n⑤ 接軌國際：符合國際環保趨勢，拓展外銷通路，2023 年銷往美國通路。\n\n17. 若因智慧養殖漁業而達到減少用水量，可以預防下列何種災害？",
       "reason": "區域特徵與產業混淆",
       "shortUnit": "單元5 臺灣產業經濟",
       "source": "地理第二冊1.pdf (p.96 第17題)",
       "unit": "單元5 臺灣的產業與經濟",
       "userAnswer": "C",
-      "id": 29
+      "id": 28
     },
     {
       "correctAnswer": "B",
@@ -641,13 +623,13 @@ window.SUBJECT_DATA.geography = {
         "C": "推動觀光休閒漁業",
         "D": "避免國際漁事糾紛"
       },
-      "question": "【生活應用題組：智慧養殖漁業】雲林縣為臺灣的農業大縣之一，但若以傳統農業的角度，其利潤難以支撐年輕人養家餬口，更難吸引更多年輕人投入。縣政府推動「雲林口湖智慧養殖漁業」，內容包含：(1)全天監控，漁獲量穩定，年產量提高42倍；(2)在魚池上方架設太陽能板，漁電共生；(3)使用淨水和回收系統，每池減少93%用水量，避免超抽地下水；(4)漁民不必24小時住在魚塭旁，可用手機、遠端遙控系統監控現況；(5)符合國際環保趨勢，2023年銷往美國通路。透過上述智慧養殖漁業可以達成下列何項效益？",
+      "question": "【生活應用題組：智慧養殖漁業】雲林縣為臺灣的農業大縣之一，但若以傳統農業的角度，其利潤難以支撐年輕人養家餬口，更難吸引更多年輕人投入。於是縣政府透過智慧城市的項目，幫農漁業轉型，「雲林口湖智慧養殖漁業」為其中一個成功的案例，也為永續循環、科技養殖與地方創生建立典範。其五大特色包含：\n① 全天監控，漁獲量穩定：減少傳統養殖方式七成損失，每三個月可收成一次，年產量提高 42 倍。\n② 利用空間，漁電共生：在魚池上方架設太陽能板，結合綠能管理，一天可生產 4000 度電，打造零碳漁業。\n③ 節省水資源：使用淨水和回收系統，讓每池減少 93% 用水量，避免超抽地下水。\n④ 降低漁民工作負擔：漁民不必 24 小時住在魚塭旁，透過手機、遠端遙控系統，即可點擊魚池養殖現況。\n⑤ 接軌國際：符合國際環保趨勢，拓展外銷通路，2023 年銷往美國通路。\n\n18. 透過文中的智慧養殖漁業可以達成下列何項效益？",
       "reason": "關鍵詞與因果誤判",
       "shortUnit": "單元5 臺灣產業經濟",
       "source": "地理第二冊1.pdf (p.96 第18題)",
       "unit": "單元5 臺灣的產業與經濟",
       "userAnswer": "C",
-      "id": 30
+      "id": 29
     },
     {
       "correctAnswer": "D",
@@ -665,7 +647,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊1.pdf (p.97 第2題)",
       "unit": "單元5 臺灣的產業與經濟",
       "userAnswer": "B",
-      "id": 31
+      "id": 30
     },
     {
       "correctAnswer": "D",
@@ -683,7 +665,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊1.pdf（區塊 p17-20.pdf 第3頁／講義P.103 會考隨堂做第4題，112會考）",
       "unit": "單元6 臺灣的區域發展與交通",
       "userAnswer": "A",
-      "id": 32
+      "id": 31
     },
     {
       "correctAnswer": "B",
@@ -701,7 +683,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊2.pdf（p01-04.pdf 第1頁／講義p.112 第5題）",
       "unit": "單元6 臺灣的區域發展與交通",
       "userAnswer": "C",
-      "id": 33
+      "id": 32
     },
     {
       "correctAnswer": "B",
@@ -719,25 +701,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊2.pdf（p01-04.pdf 第2頁／講義p.115 第18題）",
       "unit": "單元6 臺灣的區域發展與交通",
       "userAnswer": "A",
-      "id": 34
-    },
-    {
-      "correctAnswer": "A",
-      "explanation": "1. 擷取圖文時間線索：題幹詢問「半屏山戰備地下水庫」建設時期，由圖(十二)第④項可知其「完成於 1944 年」。\n2. 對應日治時期統治階段與政策：\n   - 1895～1919 年：殖民地特殊統治（無方針主義）時期，其中「五年理蕃計畫」為 1910～1915 年推行。\n   - 1919～1937 年：內地延長主義時期（推動同化政策）。\n   - 1937～1945 年：皇民化運動時期（中日戰爭至二戰期間，配合戰爭進行軍事動員與戰備建設）。\n3. 1944 年正值二次世界大戰末期（1937～1945 年的「皇民化運動」時期），故建設戰備地下水庫，正解為 (A)。\n4. 誤選陷阱：誤選 (B) 內地延長主義是因未留意 1937 年中日戰爭爆發後已進入皇民化運動時期，1944 年屬二戰末期。",
-      "hook": "1937 至 1945 戰火燃，戰備建設配「皇民化運動」，內地延長早結束於三七年。",
-      "options": {
-        "A": "皇民化運動",
-        "B": "內地延長主義",
-        "C": "五年理蕃計畫",
-        "D": "殖民地特殊統治"
-      },
-      "question": "（跨科整合題組：見證百年發展的半屏山）半屏山位在某地的平原上，地形為單斜面山，過去因山勢「如列障，如畫屏」而得名。最高處原為 223 公尺，但由於山上的石灰岩歷經水泥廠開挖多年，加上自然力侵蝕的影響導致高度變低，目前最高處只約 170 公尺。圖(十二)記載半屏山的發展歷史：①半屏山北砲臺，完成於 1945 年；②中油煉油廠，修復於 1947 年；③東南水泥，成立於 1956 年；④日治時期戰備地下水庫，完成於 1944 年；⑤高鐵左營站，啟用於 2006 年；⑥壽山國家自然公園，建立於 2011 年。根據上述圖文，半屏山戰備地下水庫建設時，應正值哪一政策的推行？【連結 歷史—日治時期的政治】",
-      "reason": "關鍵詞與因果誤判",
-      "shortUnit": "單元6 區域與交通",
-      "source": "地理第二冊2.pdf（p01-04.pdf 第3頁／講義p.116 第25題）",
-      "unit": "單元6 臺灣的區域發展與交通",
-      "userAnswer": "B",
-      "id": 35
+      "id": 33
     },
     {
       "correctAnswer": "A",
@@ -755,7 +719,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊2.pdf（p01-04.pdf 第3頁／講義p.117 會考類題第3題）",
       "unit": "單元6 臺灣的區域發展與交通",
       "userAnswer": "B",
-      "id": 36
+      "id": 34
     },
     {
       "correctAnswer": "C",
@@ -773,7 +737,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊2.pdf（p01-04.pdf 第3頁／講義p.117 會考類題第4題）",
       "unit": "單元6 臺灣的區域發展與交通",
       "userAnswer": "D",
-      "id": 37
+      "id": 35
     },
     {
       "correctAnswer": "B",
@@ -791,7 +755,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第二冊2.pdf（p01-04.pdf 第4頁／講義p.118 第2題）",
       "unit": "單元6 臺灣的區域發展與交通",
       "userAnswer": "A",
-      "id": 38
+      "id": 36
     },
     {
       "correctAnswer": "D",
@@ -809,7 +773,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1（p.138 素養挑戰題 第9題）",
       "unit": "單元7 中國的自然環境與氣候",
       "userAnswer": "B",
-      "id": 39
+      "id": 37
     },
     {
       "correctAnswer": "C",
@@ -827,7 +791,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1（p.138 素養挑戰題 第11題）",
       "unit": "單元7 中國的自然環境與氣候",
       "userAnswer": "D",
-      "id": 40
+      "id": 38
     },
     {
       "correctAnswer": "D",
@@ -839,13 +803,13 @@ window.SUBJECT_DATA.geography = {
         "C": "圖(C)：年均溫 7.6℃、年降水量 421 mm（1 月約 -1℃、7 月約 16℃，夏季涼爽、年溫差小）",
         "D": "圖(D)：年均溫 9.3℃、年降水量 315 mm（1 月約 -6℃、7 月約 21.5℃，冬冷夏暖、年溫差大且乾燥少雨）"
       },
-      "question": "【生活應用題組：稀土資源】題文指出，中國內蒙古白雲鄂博約占全球 38% 稀土儲量，被譽為「世界稀土之都」。中國主要稀土產區的氣候類型可以用下列哪一張氣候圖呈現？",
+      "question": "【生活應用題組：稀土：現代科技的關鍵資源】稀土是由多種金屬元素組成的統稱，具備獨特的磁性、光學與催化特性，是許多戰機、潛艦、雷達、飛彈及 AI 晶片等高科技與國防產業的關鍵材料，被稱為「21 世紀的石油」。稀土並非真正稀有，而是分布零散、開採困難，需大量挖掘與篩選，易造成土方流失與大量飛塵汙染。中國內蒙古白雲鄂博約占全球 38% 稀土儲量，被譽為「世界稀土之都」，使中國在全球高科技供應鏈中具重要影響力。\n\n18. 中國主要稀土產區（內蒙古白雲鄂博）的氣候類型可以用下列哪一張氣候圖呈現？",
       "reason": "地圖與圖表判讀",
       "shortUnit": "單元7 中國自然環境",
       "source": "地理第三冊1（p.140 生活應用題組 第18題）",
       "unit": "單元7 中國的自然環境與氣候",
       "userAnswer": "B",
-      "id": 41
+      "id": 39
     },
     {
       "correctAnswer": "D",
@@ -863,7 +827,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1.pdf（p13-16.pdf 第4頁／講義p.150 第7題，111會考補考）",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "A",
-      "id": 42
+      "id": 40
     },
     {
       "correctAnswer": "C",
@@ -881,7 +845,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1.pdf (p.154 第6題)",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "未標示（已訂正）",
-      "id": 43
+      "id": 41
     },
     {
       "correctAnswer": "A",
@@ -899,7 +863,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1.pdf (p.154 第7題)",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "D",
-      "id": 44
+      "id": 42
     },
     {
       "correctAnswer": "D",
@@ -917,7 +881,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1.pdf (p.154 第8題)",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "C",
-      "id": 45
+      "id": 43
     },
     {
       "correctAnswer": "B",
@@ -935,7 +899,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1.pdf (p.154 第9題)",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "未標示（已訂正）",
-      "id": 46
+      "id": 44
     },
     {
       "correctAnswer": "D",
@@ -953,7 +917,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1.pdf (p.154 第10題)",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "未標示（已訂正）",
-      "id": 47
+      "id": 45
     },
     {
       "correctAnswer": "B",
@@ -971,7 +935,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1.pdf (p.154 第11題)",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "未標示（已訂正）",
-      "id": 48
+      "id": 46
     },
     {
       "correctAnswer": "D",
@@ -989,7 +953,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1.pdf (p.155 第12題)",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "未標示（已訂正）",
-      "id": 49
+      "id": 47
     },
     {
       "correctAnswer": "D",
@@ -1007,7 +971,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1.pdf (p.155 第14題)",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "B",
-      "id": 50
+      "id": 48
     },
     {
       "correctAnswer": "A",
@@ -1025,7 +989,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1.pdf (p.155 第16題)",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "未標示（已訂正）",
-      "id": 51
+      "id": 49
     },
     {
       "correctAnswer": "B",
@@ -1037,49 +1001,13 @@ window.SUBJECT_DATA.geography = {
         "C": "塔里木盆地",
         "D": "內蒙古高原"
       },
-      "question": "閱讀文章「從古代到今日的京杭大運河」提到：京杭大運河北起北京，南至杭州，貫穿海河、黃河、淮河、長江和錢塘江五大水系，並成為「南水北調工程」東線的重要通道。此通道主要可舒緩中國哪一地區長期缺水的問題？",
+      "question": "【生活應用題組：從古代到今日的京杭大運河】京杭大運河是中國僅次於長江的第二條「黃金水道」，全長約 1,794 公里，北起北京，南至杭州，貫穿海河、黃河、淮河、長江和錢塘江，連結五大水系。根據史料記載，大運河最早可追溯至東周，由吳王夫差開始鑿建，歷經兩漢、南北朝擴建，至隋朝初具規模，元代再次整修，基本形成今日樣貌，至今已有兩千多年歷史。2014 年，京杭大運河列入《世界遺產名錄》，現今仍發揮南北運輸功能，並成為南水北調工程東線的重要通道，顯示其實用價值。\n\n20. 文中提到京杭大運河成為「南水北調工程」東線的重要通道，其主要可舒緩中國哪一地區長期缺水的問題？",
       "reason": "氣候與地形概念混淆",
       "shortUnit": "單元8 中國產業經濟",
       "source": "地理第三冊1.pdf (p.156 第20題)",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "未標示（已訂正）",
-      "id": 52
-    },
-    {
-      "correctAnswer": "B",
-      "explanation": "依據文章線索，日本於 1941 年 12 月偷襲美國珍珠港後入侵香港，並占領「三年八個月」，即 1941 年 12 月至 1945 年 8 月第二次世界大戰期間。此期間發生的重大戰事事件為(B)1945 年 8 月美國以原子彈轟炸廣島與長崎逼日本無條件投降。(A)歐洲西線壕溝戰與(D)德國無限制潛艇政策皆為第一次世界大戰事件；(C)波蘭遭德蘇瓜分發生於 1939 年 9 月，早於日軍占領香港之前。",
-      "hook": "1941珍珠港後占香港三年八個月，直到1945原子彈投降。",
-      "options": {
-        "A": "歐洲西線戰場陷入壕溝戰",
-        "B": "美國以原子彈逼日本投降",
-        "C": "波蘭遭到德國與蘇聯瓜分",
-        "D": "德國實施無限制潛艇政策"
-      },
-      "question": "閱讀文章「香港主權移交」提到：1941 年 12 月，日本在偷襲美國珍珠港後入侵英屬香港，造成香港曾被日本占據三年八個月。香港被日本占領的時期，當地的戰事（該時期的二戰戰事）曾有下列哪一事件發生？",
-      "reason": "關鍵詞與因果誤判",
-      "shortUnit": "單元8 中國產業經濟",
-      "source": "地理第三冊1.pdf (p.156 第22題)",
-      "unit": "單元8 中國的產業、經濟與全球關連",
-      "userAnswer": "未標示（已訂正）",
-      "id": 53
-    },
-    {
-      "correctAnswer": "D",
-      "explanation": "國家的構成具備四大要素：人民、領土、政府、主權。1997 年 7 月 1 日之後，中國恢復對香港行使主權，香港成為中華人民共和國的特別行政區，雖有當地居民(A)、管轄疆域(B)及特區政府(C)，但外交與國防等對外最高權力歸屬於中國中央政府，因缺乏獨立的(D)主權，故無法成為一個獨立國家。",
-      "hook": "有人有地有政府，特區不能成國就缺獨立主權。",
-      "options": {
-        "A": "人民",
-        "B": "領土",
-        "C": "政府",
-        "D": "主權"
-      },
-      "question": "1997 年 7 月 1 日之後，香港沒有獨立成為一個國家，是因為缺乏哪一項國家要素？",
-      "reason": "關鍵詞與因果誤判",
-      "shortUnit": "單元8 中國產業經濟",
-      "source": "地理第三冊1.pdf (p.156 第23題)",
-      "unit": "單元8 中國的產業、經濟與全球關連",
-      "userAnswer": "B",
-      "id": 54
+      "id": 50
     },
     {
       "correctAnswer": "C",
@@ -1097,7 +1025,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1.pdf (p.157 第1題)",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "未標示（已訂正）",
-      "id": 55
+      "id": 51
     },
     {
       "correctAnswer": "C",
@@ -1115,7 +1043,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊1.pdf (p.157 第3題)",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "未標示（已訂正）",
-      "id": 56
+      "id": 52
     },
     {
       "correctAnswer": "B",
@@ -1133,7 +1061,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊2.pdf (p.170 時事閱讀A++ 第2題)",
       "unit": "單元9 全球氣候與東北亞",
       "userAnswer": "C",
-      "id": 57
+      "id": 53
     },
     {
       "correctAnswer": "B",
@@ -1151,7 +1079,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊2.pdf (p.173 挑戰試題A++ 第14題)",
       "unit": "單元9 全球氣候與東北亞",
       "userAnswer": "C",
-      "id": 58
+      "id": 54
     },
     {
       "correctAnswer": "A",
@@ -1169,7 +1097,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理第三冊2.pdf (p.175 會考類題 A++ 第1題 / 改編 114-2)",
       "unit": "單元9 全球氣候與東北亞",
       "userAnswer": "D",
-      "id": 59
+      "id": 55
     },
     {
       "correctAnswer": "C",
@@ -1187,12 +1115,12 @@ window.SUBJECT_DATA.geography = {
       "source": "地理複習卷01.pdf（p1 單元11 第8題）",
       "unit": "單元11 西亞與北非",
       "userAnswer": "B",
-      "id": 60
+      "id": 56
     },
     {
-      "correctAnswer": "A",
-      "explanation": "解題步驟：1. 以色列西臨地中海，主要農業區與人口集中帶屬「溫帶地中海型氣候」，特徵為「夏乾冬雨」（夏季受副熱帶高氣壓影響而高溫少雨，冬季受西風帶影響而較涼爽多雨，題目選項(A)寫作「夏季高溫少雨，冬季低溫多雨」）。2. 由於夏季作物生長期恰逢乾季（雨熱不同季），導致農業水資源吃緊，須靠滴灌、汙水回收與海水淡化克服缺水。3. 誤選陷阱：(D)「副熱帶高氣壓籠罩下，終年少雨」是熱帶沙漠氣候（如阿拉伯半島、以色列南部內蓋夫沙漠）特徵；本題依國中教材與紅筆訂正指涉以色列地中海氣候區「夏乾冬雨、雨熱不同季」的農業限制，故選(A)。",
-      "hook": "地中海型看雨季，夏乾冬雨不同期，滴灌克服夏缺水。",
+      "correctAnswer": "D",
+      "explanation": "1. 以色列位於西亞地中海東南岸，國土中南部（如內蓋夫沙漠）廣大區域終年受「副熱帶高氣壓」籠罩，氣流下沉不易降雨，屬於乾燥少雨的熱帶沙漠／乾燥氣候，因此必須仰賴滴灌技術、汙水回收與海水淡化來克服農業缺水困境。\n2. (A) 錯誤：地中海型氣候特徵是「夏乾冬雨、冬季溫和多雨」（並非冬季低溫多雨），且非以色列整體缺水主因；(B) 終年高溫多雨為熱帶雨林氣候；(C) 全年低溫少雨為寒帶氣候。故正確答案為 (D)。",
+      "hook": "西亞與北非乾燥主因＝「副熱帶高氣壓籠罩，終年少雨」→ 以色列靠滴灌與海水淡化克服缺水！",
       "options": {
         "A": "夏季高溫少雨，冬季低溫多雨",
         "B": "終年高溫多雨，土壤缺乏養分",
@@ -1204,8 +1132,8 @@ window.SUBJECT_DATA.geography = {
       "shortUnit": "單元11 西亞與北非",
       "source": "地理複習卷01.pdf（p1 單元11 第11題）",
       "unit": "單元11 西亞與北非",
-      "userAnswer": "D",
-      "id": 61
+      "userAnswer": "A",
+      "id": 57
     },
     {
       "correctAnswer": "C",
@@ -1223,7 +1151,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理複習卷01.pdf（p2 單元11 第17題）",
       "unit": "單元11 西亞與北非",
       "userAnswer": "A",
-      "id": 62
+      "id": 58
     },
     {
       "correctAnswer": "B",
@@ -1241,7 +1169,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理複習卷01.pdf（p2 單元11 第22題）",
       "unit": "單元11 西亞與北非",
       "userAnswer": "C",
-      "id": 63
+      "id": 59
     },
     {
       "correctAnswer": "A",
@@ -1259,7 +1187,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理複習卷01.pdf（p2 單元11 第25題）",
       "unit": "單元11 西亞與北非",
       "userAnswer": "B",
-      "id": 64
+      "id": 60
     },
     {
       "correctAnswer": "A",
@@ -1277,7 +1205,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理複習卷01.pdf（p2 單元11 第28題）",
       "unit": "單元11 西亞與北非",
       "userAnswer": "B",
-      "id": 65
+      "id": 61
     },
     {
       "correctAnswer": "D",
@@ -1295,7 +1223,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理複習卷01.pdf（p3 單元12 第5題）",
       "unit": "單元12 漠南非洲",
       "userAnswer": "C",
-      "id": 66
+      "id": 62
     },
     {
       "correctAnswer": "C",
@@ -1313,7 +1241,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理複習卷01.pdf（p3 單元12 第6題）",
       "unit": "單元12 漠南非洲",
       "userAnswer": "A",
-      "id": 67
+      "id": 63
     },
     {
       "correctAnswer": "D",
@@ -1331,7 +1259,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理複習卷01.pdf（p3 單元12 第7題）",
       "unit": "單元12 漠南非洲",
       "userAnswer": "B",
-      "id": 68
+      "id": 64
     },
     {
       "correctAnswer": "B",
@@ -1349,7 +1277,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理複習卷01.pdf（p3 單元12 第12題）",
       "unit": "單元12 漠南非洲",
       "userAnswer": "C",
-      "id": 69
+      "id": 65
     },
     {
       "correctAnswer": "A",
@@ -1367,7 +1295,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理複習卷01.pdf（p4 單元12 第21題）",
       "unit": "單元12 漠南非洲",
       "userAnswer": "B",
-      "id": 70
+      "id": 66
     },
     {
       "correctAnswer": "D",
@@ -1385,7 +1313,7 @@ window.SUBJECT_DATA.geography = {
       "source": "地理複習卷01.pdf（p4 單元12 第23題）",
       "unit": "單元12 漠南非洲",
       "userAnswer": "A",
-      "id": 71
+      "id": 67
     },
     {
       "correctAnswer": "B",
@@ -1403,7 +1331,7 @@ window.SUBJECT_DATA.geography = {
       "source": "追分地理1-2.pdf（p01-04 第11題）",
       "unit": "單元10 東南亞與南亞",
       "userAnswer": "D",
-      "id": 72
+      "id": 68
     },
     {
       "correctAnswer": "C",
@@ -1421,7 +1349,7 @@ window.SUBJECT_DATA.geography = {
       "source": "追分地理1-2.pdf（p01-04 第13題）",
       "unit": "單元7 中國的自然環境與氣候",
       "userAnswer": "D",
-      "id": 73
+      "id": 69
     },
     {
       "correctAnswer": "A",
@@ -1439,7 +1367,7 @@ window.SUBJECT_DATA.geography = {
       "source": "追分地理1-2.pdf（p01-04 第14題）",
       "unit": "單元11 西亞與北非",
       "userAnswer": "D",
-      "id": 74
+      "id": 70
     },
     {
       "correctAnswer": "C",
@@ -1457,7 +1385,7 @@ window.SUBJECT_DATA.geography = {
       "source": "追分地理1-2.pdf（p01-04 第24題）",
       "unit": "單元10 東南亞與南亞",
       "userAnswer": "A",
-      "id": 75
+      "id": 71
     },
     {
       "correctAnswer": "C",
@@ -1475,7 +1403,7 @@ window.SUBJECT_DATA.geography = {
       "source": "追分地理1-2.pdf（p01-04 第36題）",
       "unit": "單元7 中國的自然環境與氣候",
       "userAnswer": "A",
-      "id": 76
+      "id": 72
     },
     {
       "correctAnswer": "B",
@@ -1493,7 +1421,7 @@ window.SUBJECT_DATA.geography = {
       "source": "追分地理1-2.pdf (p05-05, 地理2-13 第40題)",
       "unit": "單元10 東南亞與南亞",
       "userAnswer": "A",
-      "id": 77
+      "id": 73
     },
     {
       "correctAnswer": "C",
@@ -1511,7 +1439,7 @@ window.SUBJECT_DATA.geography = {
       "source": "追分社會1-4（第13題）",
       "unit": "單元1 世界中的臺灣與地圖",
       "userAnswer": "B",
-      "id": 78
+      "id": 74
     },
     {
       "correctAnswer": "B",
@@ -1529,7 +1457,7 @@ window.SUBJECT_DATA.geography = {
       "source": "追分社會1-4（第27題）",
       "unit": "單元2 臺灣的地形與海岸",
       "userAnswer": "A",
-      "id": 79
+      "id": 75
     },
     {
       "correctAnswer": "B",
@@ -1547,7 +1475,7 @@ window.SUBJECT_DATA.geography = {
       "source": "追分社會1-4.pdf（p14 / 社會4-10 第36題）",
       "unit": "單元7 中國的自然環境與氣候",
       "userAnswer": "D",
-      "id": 80
+      "id": 76
     },
     {
       "correctAnswer": "B",
@@ -1565,7 +1493,7 @@ window.SUBJECT_DATA.geography = {
       "source": "追分社會1-4.pdf（p15 / 社會4-13 第45題）",
       "unit": "單元9 全球氣候與東北亞",
       "userAnswer": "未標記（答錯）",
-      "id": 81
+      "id": 77
     },
     {
       "correctAnswer": "D",
@@ -1583,7 +1511,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6.pdf 第16題",
       "unit": "單元3 臺灣的氣候與水文",
       "userAnswer": "B",
-      "id": 82
+      "id": 78
     },
     {
       "correctAnswer": "B",
@@ -1601,7 +1529,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6.pdf 第20題",
       "unit": "單元3 臺灣的氣候與水文",
       "userAnswer": "A",
-      "id": 83
+      "id": 79
     },
     {
       "correctAnswer": "D",
@@ -1619,7 +1547,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6.pdf 第31題",
       "unit": "單元2 臺灣的地形與海岸",
       "userAnswer": "B",
-      "id": 84
+      "id": 80
     },
     {
       "correctAnswer": "A",
@@ -1637,7 +1565,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6.pdf 第32題",
       "unit": "單元1 世界中的臺灣與地圖",
       "userAnswer": "D",
-      "id": 85
+      "id": 81
     },
     {
       "correctAnswer": "B",
@@ -1655,7 +1583,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6.pdf 第34題",
       "unit": "單元1 世界中的臺灣與地圖",
       "userAnswer": "D",
-      "id": 86
+      "id": 82
     },
     {
       "correctAnswer": "D",
@@ -1673,7 +1601,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6.pdf（113NA02-S 第1頁 第4題）",
       "unit": "單元2 臺灣的地形與海岸",
       "userAnswer": "A",
-      "id": 87
+      "id": 83
     },
     {
       "correctAnswer": "B",
@@ -1691,7 +1619,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6.pdf（113NA03-S 第5頁 第17題）",
       "unit": "單元5 臺灣的產業與經濟",
       "userAnswer": "C",
-      "id": 88
+      "id": 84
     },
     {
       "correctAnswer": "A",
@@ -1709,7 +1637,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6.pdf（p09-12.pdf／113NA04-S 第12頁 第49題）",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "D",
-      "id": 89
+      "id": 85
     },
     {
       "correctAnswer": "C",
@@ -1727,7 +1655,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6（p13-16）第5題",
       "unit": "單元8 中國的產業、經濟與全球關連",
       "userAnswer": "B",
-      "id": 90
+      "id": 86
     },
     {
       "correctAnswer": "C",
@@ -1745,7 +1673,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6（p13-16）第34題",
       "unit": "單元1 世界中的臺灣與地圖",
       "userAnswer": "B",
-      "id": 91
+      "id": 87
     },
     {
       "correctAnswer": "B",
@@ -1763,7 +1691,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6（p13-16）第45題",
       "unit": "單元2 臺灣的地形與海岸",
       "userAnswer": "D",
-      "id": 92
+      "id": 88
     },
     {
       "correctAnswer": "C",
@@ -1781,7 +1709,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6 第18題",
       "unit": "單元11 西亞與北非",
       "userAnswer": "B",
-      "id": 93
+      "id": 89
     },
     {
       "correctAnswer": "D",
@@ -1799,7 +1727,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6 第19題",
       "unit": "單元9 全球氣候與東北亞",
       "userAnswer": "C",
-      "id": 94
+      "id": 90
     },
     {
       "correctAnswer": "B",
@@ -1817,7 +1745,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6 第32題",
       "unit": "單元10 東南亞與南亞",
       "userAnswer": "D",
-      "id": 95
+      "id": 91
     },
     {
       "correctAnswer": "C",
@@ -1835,7 +1763,7 @@ window.SUBJECT_DATA.geography = {
       "source": "文揚社會1-6（p21-22 / 第47題）",
       "unit": "單元10 東南亞與南亞",
       "userAnswer": "未作答（題號圈選並劃斜線，訂正為C）",
-      "id": 96
+      "id": 92
     }
   ],
   "flashcards": [
