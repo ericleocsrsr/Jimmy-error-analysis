@@ -396,6 +396,11 @@
     document.getElementById("headerTotalCount").textContent = total;
     document.getElementById("kpiMasteredPct").textContent = pct;
     document.getElementById("kpiMasteredBar").style.width = pct + "%";
+    const unmOpt = document.querySelector('#quizScope option[value="UNMASTERED"]');
+    if (unmOpt) {
+      const rem = Math.max(0, total - count);
+      unmOpt.textContent = `僅考尚未精熟的錯題（剩餘 ${rem} 題）`;
+    }
   }
 
   function switchTab(tabName) {
@@ -770,13 +775,14 @@
     document.getElementById("quizMarkMasteredBtn").classList.add("hidden");
     if (isCorrect) {
       fbBox.classList.add("bg-emerald-50", "border-emerald-200");
+      const keptMissedNote = missedIds.has(q.id) ? "（仍保留在「未一次答對」清單）" : "";
       if (!masteredIds.has(q.id)) {
         masteredIds.add(q.id);
         saveMastered();
         updateMasteryDisplays();
-        fbTitle.innerHTML = `<span class="text-emerald-700">✓ 答對了！已自動標記本題為「已精熟」</span>`;
+        fbTitle.innerHTML = `<span class="text-emerald-700">✓ 答對了！已自動標記本題為「已精熟」${keptMissedNote}</span>`;
       } else {
-        fbTitle.innerHTML = `<span class="text-emerald-700">✓ 答對了！觀念非常穩固（已精熟）</span>`;
+        fbTitle.innerHTML = `<span class="text-emerald-700">✓ 答對了！觀念非常穩固（已精熟）${keptMissedNote}</span>`;
       }
     } else {
       missedIds.add(q.id);
